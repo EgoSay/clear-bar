@@ -32,11 +32,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         geometryController = controller
         store.attachGeometryController(controller)
 
-        let didRegisterHotKey = hotKeyManager.register { [weak store] in
-            store?.toggleCleanMode()
+        store.shortcutRegistrationHandler = { [weak self] shortcut in
+            self?.registerHotKey(shortcut) ?? false
         }
-        if !didRegisterHotKey {
-            store.errorMessage = L10n.string("Could not register the global shortcut. Another app may already use Control+Option+H.")
+        store.shortcutRecordingStateHandler = { [weak self] isRecording in
+            guard let self else { return }
+            if isRecording {
+                hotKeyManager.unregister()
+            } else if !registerHotKey(store.keyboardShortcut) {
+                store.shortcutErrorMessage = L10n.string("Could not register this shortcut. Another app or macOS may already use it.")
+            }
+        }
+        if !registerHotKey(store.keyboardShortcut) {
+            store.shortcutErrorMessage = L10n.string("Could not register this shortcut. Another app or macOS may already use it.")
         }
     }
 
@@ -48,6 +56,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
+    }
+
+    private func registerHotKey(_ shortcut: KeyboardShortcut) -> Bool {
+        hotKeyManager.register(
+            keyCode: shortcut.keyCode,
+            modifiers: shortcut.carbonModifiers
+        ) {
+            ClearBarStore.shared.toggleCleanMode()
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

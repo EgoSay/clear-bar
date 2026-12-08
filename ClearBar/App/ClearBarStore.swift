@@ -1,5 +1,5 @@
 // [INPUT]: 依赖 MenuBarGeometryController 的几何隐藏能力、ServiceManagement 的登录项状态、AppKit 的屏幕与外观服务
-// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载 Clean Mode、Quick Peek、主题、语言和更新检查状态
+// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载 Clean Mode、Quick Peek、自定义快捷键、主题、语言和更新检查状态
 // [POS]: App 层的产品状态机；不直接写 NSStatusItem.length，所有几何操作都经 MenuBarGeometryController
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
@@ -38,6 +38,8 @@ final class ClearBarStore {
     var quickPeekDeadline: Date?
     var arrangementStatus: MenuBarArrangementStatus = .unknown
     var errorMessage: String?
+    var shortcutErrorMessage: String?
+    private(set) var keyboardShortcut: KeyboardShortcut
 
     var autoRehide: AutoRehideOption {
         didSet {
@@ -63,6 +65,8 @@ final class ClearBarStore {
     var updateState: UpdateState = .idle
 
     private weak var geometryController: MenuBarGeometryController?
+    var shortcutRegistrationHandler: ((KeyboardShortcut) -> Bool)?
+    var shortcutRecordingStateHandler: ((Bool) -> Void)?
     private var rehideTask: Task<Void, Never>?
     private var isReady = false
 
@@ -73,6 +77,9 @@ final class ClearBarStore {
         self.themeMode = savedTheme.flatMap(AppThemeMode.init(rawValue:)) ?? .auto
         let savedLanguage = UserDefaults.standard.string(forKey: AppLanguageMode.storageKey)
         self.languageMode = savedLanguage.flatMap(AppLanguageMode.init(rawValue:)) ?? .system
+        let savedShortcut = UserDefaults.standard.data(forKey: KeyboardShortcut.storageKey)
+        self.keyboardShortcut = savedShortcut
+            .flatMap { try? JSONDecoder().decode(KeyboardShortcut.self, from: $0) } ?? .default
         self.launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
 
         applyAppearance()
@@ -180,6 +187,45 @@ final class ClearBarStore {
         guard let quickPeekDeadline else { return nil }
         let remaining = Int(ceil(quickPeekDeadline.timeIntervalSince(now)))
         return remaining > 0 ? remaining : nil
+    }
+
+    // MARK: - Clean Mode Shortcut
+
+    @discardableResult
+    func updateKeyboardShortcut(_ shortcut: KeyboardShortcut) -> Bool {
+        guard shortcut != keyboardShortcut else {
+            let didRegisterCurrent = shortcutRegistrationHandler?(shortcut) ?? true
+            shortcutErrorMessage = didRegisterCurrent
+                ? nil
+                : L10n.string("Could not register this shortcut. Another app or macOS may already use it.")
+            return didRegisterCurrent
+        }
+
+        let previousShortcut = keyboardShortcut
+        keyboardShortcut = shortcut
+
+        let didRegister = shortcutRegistrationHandler?(shortcut) ?? true
+        guard didRegister else {
+            keyboardShortcut = previousShortcut
+            _ = shortcutRegistrationHandler?(previousShortcut)
+            shortcutErrorMessage = L10n.string("Could not register this shortcut. Another app or macOS may already use it.")
+            return false
+        }
+
+        if let data = try? JSONEncoder().encode(shortcut) {
+            UserDefaults.standard.set(data, forKey: KeyboardShortcut.storageKey)
+        }
+        shortcutErrorMessage = nil
+        return true
+    }
+
+    @discardableResult
+    func resetKeyboardShortcut() -> Bool {
+        updateKeyboardShortcut(.default)
+    }
+
+    func setShortcutRecordingActive(_ active: Bool) {
+        shortcutRecordingStateHandler?(active)
     }
 
     // MARK: - Arrangement & Safety

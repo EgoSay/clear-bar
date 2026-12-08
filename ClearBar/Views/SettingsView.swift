@@ -1,9 +1,10 @@
 // [INPUT]: 依赖 ClearBarStore 的偏好与更新状态、ProjectInfo 的公开链接、SwiftUI 组件
-// [OUTPUT]: 提供 SettingsView 设置页面
+// [OUTPUT]: 提供 SettingsView 设置页面与 ShortcutRecorderControl 快捷键录制控件
 // [POS]: Views 层的设置交互，不负责持久化细节与系统注册逻辑
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
 import AppKit
+import Carbon
 import SwiftUI
 
 struct SettingsView: View {
@@ -12,6 +13,7 @@ struct SettingsView: View {
 
     @State private var isCloseHovered = false
     @State private var hoveredRowID: String?
+    @State private var showsShortcutModifierHint = false
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1"
@@ -176,18 +178,36 @@ struct SettingsView: View {
     }
 
     private var shortcutRow: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "command")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-                .frame(width: 20)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                Image(systemName: "command")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 20)
 
-            Text("Clean Mode Shortcut")
-                .font(.system(size: 13, weight: .medium))
+                Text("Clean Mode Shortcut")
+                    .font(.system(size: 13, weight: .medium))
 
-            Spacer(minLength: 8)
+                Spacer(minLength: 8)
 
-            ShortcutKeycap(text: "⌃⌥H")
+                ShortcutRecorderControl(
+                    store: store,
+                    showsModifierHint: $showsShortcutModifierHint
+                )
+            }
+
+            if showsShortcutModifierHint {
+                Text("Use at least one modifier key.")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.orange)
+                    .padding(.leading, 28)
+            } else if let shortcutError = store.shortcutErrorMessage {
+                Text(verbatim: shortcutError)
+                    .font(.system(size: 10))
+                    .foregroundStyle(.red)
+                    .lineLimit(2)
+                    .padding(.leading, 28)
+            }
         }
         .settingsRowPadding()
     }
@@ -323,6 +343,99 @@ struct SettingsView: View {
                         .stroke(Color.primary.opacity(0.07), lineWidth: 1)
                 )
         }
+    }
+}
+
+private struct ShortcutRecorderControl: View {
+    @Bindable var store: ClearBarStore
+    @Binding var showsModifierHint: Bool
+
+    @State private var isRecording = false
+    @State private var keyMonitor: Any?
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Button {
+                toggleRecording()
+            } label: {
+                ShortcutKeycap(
+                    text: isRecording ? "Press keys…" : store.keyboardShortcut.displayString,
+                    isEmphasized: isRecording
+                )
+            }
+            .buttonStyle(.plain)
+            .help(isRecording ? "Press a shortcut, or Escape to cancel" : "Click to record a new shortcut")
+            .onDisappear {
+                stopRecording()
+            }
+
+            Button {
+                showsModifierHint = false
+                store.resetKeyboardShortcut()
+            } label: {
+                Image(systemName: "arrow.counterclockwise")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 22, height: 22)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isRecording || store.keyboardShortcut == .default)
+            .opacity(isRecording || store.keyboardShortcut == .default ? 0.35 : 1)
+            .help("Reset to Control+Option+H")
+        }
+    }
+
+    private func toggleRecording() {
+        if isRecording {
+            stopRecording()
+        } else {
+            startRecording()
+        }
+    }
+
+    private func startRecording() {
+        showsModifierHint = false
+        store.shortcutErrorMessage = nil
+        isRecording = true
+
+        store.setShortcutRecordingActive(true)
+        guard let monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: { event in
+            handleKeyDown(event)
+            return nil
+        }) else {
+            isRecording = false
+            store.setShortcutRecordingActive(false)
+            return
+        }
+        keyMonitor = monitor
+    }
+
+    private func handleKeyDown(_ event: NSEvent) {
+        if UInt32(event.keyCode) == UInt32(kVK_Escape) {
+            stopRecording()
+            return
+        }
+
+        guard let shortcut = KeyboardShortcut(event: event) else {
+            showsModifierHint = true
+            return
+        }
+
+        showsModifierHint = false
+        _ = store.updateKeyboardShortcut(shortcut)
+        stopRecording()
+    }
+
+    private func stopRecording() {
+        guard isRecording || keyMonitor != nil else { return }
+
+        isRecording = false
+        if let keyMonitor {
+            NSEvent.removeMonitor(keyMonitor)
+            self.keyMonitor = nil
+        }
+        store.setShortcutRecordingActive(false)
     }
 }
 

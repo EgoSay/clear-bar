@@ -14,11 +14,11 @@ final class GlobalHotKeyManager {
 
     private static weak var sharedInstance: GlobalHotKeyManager?
 
-    /// 注册全局快捷键（默认 Control + Option + H），无需辅助功能或输入监控权限
+    /// 注册全局快捷键，无需辅助功能或输入监控权限
     @discardableResult
     func register(
-        keyCode: UInt32 = UInt32(kVK_ANSI_H),
-        modifiers: UInt32 = UInt32(controlKey | optionKey),
+        keyCode: UInt32,
+        modifiers: UInt32,
         onTrigger: @escaping () -> Void
     ) -> Bool {
         unregister()

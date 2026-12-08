@@ -10,6 +10,7 @@
 		000000000000000000000065 /* ClearBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* ClearBarApp.swift */; };
 		000000000000000000000067 /* ClearBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* ClearBarStore.swift */; };
 		000000000000000000000069 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* GlobalHotKey.swift */; };
+		000000000000000000000081 /* KeyboardShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000080 /* KeyboardShortcut.swift */; };
 		00000000000000000000006B /* MenuBarGeometryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* MenuBarGeometryController.swift */; };
 		00000000000000000000006D /* PreferenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* PreferenceModels.swift */; };
 		00000000000000000000006F /* ProjectInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* ProjectInfo.swift */; };
@@ -26,6 +27,7 @@
 		000000000000000000000064 /* ClearBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearBarApp.swift; sourceTree = "<group>"; };
 		000000000000000000000066 /* ClearBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearBarStore.swift; sourceTree = "<group>"; };
 		000000000000000000000068 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
+		000000000000000000000080 /* KeyboardShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcut.swift; sourceTree = "<group>"; };
 		00000000000000000000006A /* MenuBarGeometryController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarGeometryController.swift; sourceTree = "<group>"; };
 		00000000000000000000006C /* PreferenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceModels.swift; sourceTree = "<group>"; };
 		00000000000000000000006E /* ProjectInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectInfo.swift; sourceTree = "<group>"; };
@@ -54,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000068 /* GlobalHotKey.swift */,
+				000000000000000000000080 /* KeyboardShortcut.swift */,
 				00000000000000000000006A /* MenuBarGeometryController.swift */,
 				00000000000000000000006C /* PreferenceModels.swift */,
 				00000000000000000000006E /* ProjectInfo.swift */,
@@ -202,6 +205,7 @@
 				000000000000000000000065 /* ClearBarApp.swift in Sources */,
 				000000000000000000000067 /* ClearBarStore.swift in Sources */,
 				000000000000000000000069 /* GlobalHotKey.swift in Sources */,
+				000000000000000000000081 /* KeyboardShortcut.swift in Sources */,
 				00000000000000000000006B /* MenuBarGeometryController.swift in Sources */,
 				00000000000000000000006D /* PreferenceModels.swift in Sources */,
 				00000000000000000000006F /* ProjectInfo.swift in Sources */,

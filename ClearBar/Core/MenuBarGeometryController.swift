@@ -4,6 +4,7 @@
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
 import AppKit
+import Carbon
 import SwiftUI
 
 enum MenuBarArrangementStatus: Equatable, Sendable {
@@ -232,6 +233,13 @@ extension MenuBarGeometryController {
             store?.toggleCleanMode()
         case "peek":
             store?.quickPeek()
+        case "shortcut-test":
+            _ = store?.updateKeyboardShortcut(KeyboardShortcut(
+                keyCode: UInt32(kVK_ANSI_J),
+                carbonModifiers: UInt32(controlKey | optionKey)
+            ))
+        case "shortcut-default":
+            _ = store?.resetKeyboardShortcut()
         case "quit":
             NSApp.terminate(nil)
         case "dump-state":
@@ -253,6 +261,8 @@ extension MenuBarGeometryController {
             "separatorFrame": NSStringFromRect(separatorFrame),
             "controlFrame": NSStringFromRect(controlFrame),
             "screenWidths": screenWidths.map(Double.init),
+            "shortcut": store?.keyboardShortcut.displayString ?? "",
+            "shortcutError": store?.shortcutErrorMessage ?? "",
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]) else { return }
         try? data.write(to: debugStateURL, options: .atomic)

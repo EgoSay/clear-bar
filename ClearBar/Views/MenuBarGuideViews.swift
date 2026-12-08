@@ -106,20 +106,21 @@ struct HairlineDivider: View {
 
 struct ShortcutKeycap: View {
     let text: String
+    var isEmphasized = false
 
     var body: some View {
         Text(text)
             .font(.system(size: 11, weight: .medium, design: .rounded))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(isEmphasized ? Color.accentColor : .secondary)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.primary.opacity(0.07))
+                    .fill(isEmphasized ? Color.accentColor.opacity(0.12) : Color.primary.opacity(0.07))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .stroke(Color.primary.opacity(0.08), lineWidth: 0.5)
+                    .stroke(isEmphasized ? Color.accentColor.opacity(0.5) : Color.primary.opacity(0.08), lineWidth: 0.5)
             )
     }
 }

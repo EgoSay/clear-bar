@@ -153,7 +153,7 @@ struct PopoverRootView: View {
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(Color.accentColor)
 
-                    ShortcutKeycap(text: "⌃⌥H")
+                    ShortcutKeycap(text: store.keyboardShortcut.displayString)
                 }
                 .padding(12)
                 .background(
