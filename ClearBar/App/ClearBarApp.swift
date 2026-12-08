@@ -1,61 +1,57 @@
+// [INPUT]: 依赖 AppKit 的 NSApplication 生命周期、GlobalHotKeyManager 与 MenuBarGeometryController
+// [OUTPUT]: 提供 ClearBarApp 入口与 AppDelegate
+// [POS]: App 层生命周期边界，只负责装配单例、全局快捷键和退出恢复，不承载产品状态
+// [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+
 import AppKit
-import SwiftUI
 
 @main
-struct ClearBarApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var store = ClearBarStore.shared
+enum ClearBarApp {
+    static func main() {
+        let application = NSApplication.shared
+        let delegate = AppDelegate()
+        application.delegate = delegate
+        application.setActivationPolicy(.accessory)
 
-    var body: some Scene {
-        MenuBarExtra(isInserted: $store.isMenuBarIconVisible) {
-            PopoverRootView(store: store)
-                .onAppear {
-                    appDelegate.bind(store: store)
-                }
-        } label: {
-            Image("MenuBarIcon")
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 16, height: 16)
+        withExtendedLifetime(delegate) {
+            application.run()
         }
-        .menuBarExtraStyle(.window)
     }
 }
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private weak var store: ClearBarStore?
     private let hotKeyManager = GlobalHotKeyManager()
-    private var isBound = false
+    private var geometryController: MenuBarGeometryController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        bind(store: ClearBarStore.shared)
-    }
+        ProcessInfo.processInfo.disableAutomaticTermination("ClearBar keeps its menu bar control items alive")
 
-    func bind(store: ClearBarStore) {
-        self.store = store
-        guard !isBound else { return }
-        isBound = true
+        let store = ClearBarStore.shared
+        let controller = MenuBarGeometryController(store: store)
+        geometryController = controller
+        store.attachGeometryController(controller)
 
-        hotKeyManager.register { [weak store] in
+        let didRegisterHotKey = hotKeyManager.register { [weak store] in
             store?.toggleCleanMode()
         }
+        if !didRegisterHotKey {
+            store.errorMessage = L10n.string("Could not register the global shortcut. Another app may already use Control+Option+H.")
+        }
     }
 
-    /// 当处于极简模式（自身图标已隐藏）或后台 Intent 会话时，通过 Spotlight 或双击再次打开 App 即可立即恢复交互
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if let store {
-            store.isEphemeralIntentLaunch = false
-            if store.isCleanMode || !store.isMenuBarIconVisible || store.pendingRestoreSnapshotCount > 0 {
-                store.exitCleanMode()
-            }
-        }
-        return true
+        ClearBarStore.shared.revealAfterReopen()
+        geometryController?.showPopover()
+        return false
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         hotKeyManager.unregister()
-        store?.restoreAllSynchronouslyOnQuit()
+        ClearBarStore.shared.prepareForTermination()
     }
 }

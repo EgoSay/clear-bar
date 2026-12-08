@@ -1,122 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%lld icons were hidden in Clean Mode": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上次极简模式隐藏了 %lld 个图标"
-          }
-        }
-      }
-    },
-    "%lld issues": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 项异常"
-          }
-        }
-      }
-    },
-    "%lld running": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 个运行中"
-          }
-        }
-      }
-    },
-    "%lld running app(s) have a path mismatch and may not hide in Clean Mode. Switch to All Apps to fix them.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有 %lld 个运行中应用存在路径异常，极简模式可能无法隐藏，建议先切到「开关管理」修复"
-          }
-        }
-      }
-    },
-    "15s": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "15 秒"
-          }
-        }
-      }
-    },
-    "30s": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30 秒"
-          }
-        }
-      }
-    },
-    "60s": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "60 秒"
-          }
-        }
-      }
-    },
     "About": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "关于"
-          }
-        }
-      }
-    },
-    "Action": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "操作"
-          }
-        }
-      }
-    },
-    "All Apps (%lld)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开关管理 (%lld)"
-          }
-        }
-      }
-    },
-    "App": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "应用"
-          }
-        }
-      }
-    },
-    "App not found in Menu Bar settings: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未在菜单栏设置中找到：%@"
           }
         }
       }
@@ -181,32 +71,12 @@
         }
       }
     },
-    "Cancel": {
+    "Change how long revealed icons stay visible": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "取消"
-          }
-        }
-      }
-    },
-    "Change how long temporarily shown icons stay visible": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更改临时显示图标的自动隐藏时间"
-          }
-        }
-      }
-    },
-    "Changes sync with System Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更改会同步至系统设置"
+            "value": "设置临时唤出后的自动隐藏时间"
           }
         }
       }
@@ -241,16 +111,6 @@
         }
       }
     },
-    "Checks GitHub Releases when you click": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅在点击时访问 GitHub Releases"
-          }
-        }
-      }
-    },
     "Clean Mode": {
       "localizations": {
         "zh-Hans": {
@@ -261,12 +121,22 @@
         }
       }
     },
-    "Clean Mode Action": {
+    "Clean Mode Off": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "极简模式操作"
+            "value": "极简模式已关闭"
+          }
+        }
+      }
+    },
+    "Clean Mode On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "极简模式已开启"
           }
         }
       }
@@ -281,12 +151,22 @@
         }
       }
     },
-    "ClearBar will quit %@, reset its Menu Bar record and reopen it. Save any unsaved work in %@ first.": {
+    "ClearBar is still starting. Try again in a moment.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "ClearBar 将退出 %@，重置它的菜单栏记录并重新打开。请先保存 %@ 中未保存的内容。"
+            "value": "ClearBar 仍在启动，请稍后再试。"
+          }
+        }
+      }
+    },
+    "Command-drag this separator to choose which icons ClearBar hides": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 Command 拖动此分隔符，选择 ClearBar 要隐藏哪些图标"
           }
         }
       }
@@ -301,16 +181,6 @@
         }
       }
     },
-    "Could not read Menu Bar settings (%@). Grant Full Disk Access and relaunch ClearBar.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法读取菜单栏设置（%@）。请开启完全磁盘访问权限并重启 ClearBar。"
-          }
-        }
-      }
-    },
     "Could not read the latest release information.": {
       "localizations": {
         "zh-Hans": {
@@ -321,72 +191,22 @@
         }
       }
     },
+    "Could not register the global shortcut. Another app may already use Control+Option+H.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法注册全局快捷键。另一个应用可能已占用 Control+Option+H。"
+          }
+        }
+      }
+    },
     "Dark": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "深色"
-          }
-        }
-      }
-    },
-    "Failed to update settings: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新系统设置失败：%@"
-          }
-        }
-      }
-    },
-    "Fix": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修复"
-          }
-        }
-      }
-    },
-    "Fix & Relaunch": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修复并重启"
-          }
-        }
-      }
-    },
-    "Fix & Relaunch App": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修复并重启应用"
-          }
-        }
-      }
-    },
-    "Fix and relaunch %@?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "修复并重启 %@？"
-          }
-        }
-      }
-    },
-    "Full Disk Access Required": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需要完全磁盘访问权限"
           }
         }
       }
@@ -411,12 +231,22 @@
         }
       }
     },
-    "Hidden (%lld)": {
+    "Hidden-zone icons are temporarily visible": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已隐藏 (%lld)"
+            "value": "隐藏区图标正在临时显示"
+          }
+        }
+      }
+    },
+    "Hidden-zone icons are visible": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏区图标正在显示"
           }
         }
       }
@@ -431,12 +261,12 @@
         }
       }
     },
-    "Hide All": {
+    "Hide Now": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "全部隐藏"
+            "value": "立即隐藏"
           }
         }
       }
@@ -471,32 +301,12 @@
         }
       }
     },
-    "Hide all icons. Pin apps below to keep them.": {
+    "Hide or restore the menu bar icons in the ClearBar hidden zone.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "隐藏全部图标，可在下方钉住保留应用"
-          }
-        }
-      }
-    },
-    "Hide all menu bar icons except pinned apps, or restore them.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏除已固定应用外的全部菜单栏图标，或恢复之前的状态。"
-          }
-        }
-      }
-    },
-    "Hide all third-party icons and ClearBar. Press ⌃⌥H or reopen ClearBar to restore.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏所有第三方应用与 ClearBar 图标。再按 ⌃⌥H 或重新打开 ClearBar 即可恢复。"
+            "value": "隐藏或恢复 ClearBar 隐藏区中的菜单栏图标。"
           }
         }
       }
@@ -511,32 +321,22 @@
         }
       }
     },
-    "Invalid Control Center settings format: %@": {
+    "Icons left of the separator are hidden": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "菜单栏配置格式无效：%@"
+            "value": "分隔符左侧的图标已隐藏"
           }
         }
       }
     },
-    "Keep pinned apps and hide the rest": {
+    "Keep ClearBar visible, then Command-drag the thin separator in the menu bar.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保留已固定应用，隐藏其余"
-          }
-        }
-      }
-    },
-    "Keep visible in Clean Mode": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "极简模式中始终显示"
+            "value": "先保持 ClearBar 可见，然后按住 Command 拖动菜单栏里的细分隔符。"
           }
         }
       }
@@ -547,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "语言"
+          }
+        }
+      }
+    },
+    "Launch at Login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时启动"
           }
         }
       }
@@ -581,132 +391,52 @@
         }
       }
     },
-    "Menu Bar App": {
+    "New app icons usually appear on the left, so they join the hidden zone automatically.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "菜单栏应用"
+            "value": "新应用图标通常会出现在左侧，因此会自动进入隐藏区。"
           }
         }
       }
     },
-    "Menu Bar Settings": {
+    "No Full Disk Access · No Accessibility · No Screen Recording": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "菜单栏设置"
+            "value": "无需完全磁盘访问 · 无需辅助功能 · 无需屏幕录制"
           }
         }
       }
     },
-    "Menu Bar Visibility": {
+    "One-time setup": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "菜单栏显示状态"
+            "value": "一次性设置"
           }
         }
       }
     },
-    "Mismatched entry (%@)": {
+    "Peek": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "记录异常（%@）"
+            "value": "唤出"
           }
         }
       }
     },
-    "No hidden running apps": {
+    "Peek at Hidden Menu Bar Icons": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有被隐藏的运行中应用"
-          }
-        }
-      }
-    },
-    "No menu bar apps found": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂无可管理的菜单栏应用"
-          }
-        }
-      }
-    },
-    "Not Running": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未运行"
-          }
-        }
-      }
-    },
-    "Not Running (%lld)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未运行 (%lld)"
-          }
-        }
-      }
-    },
-    "Off": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "手动"
-          }
-        }
-      }
-    },
-    "Open Menu Bar Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开菜单栏设置"
-          }
-        }
-      }
-    },
-    "Open Privacy Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前往系统设置"
-          }
-        }
-      }
-    },
-    "Path mismatch — switch may not work": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "路径异常，开关可能无效"
-          }
-        }
-      }
-    },
-    "Pinned in Clean Mode: %@. All other icons will hide. Press ⌃⌥H or reopen ClearBar to restore.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "极简模式已固定：%@，其余图标将全部隐藏。再按 ⌃⌥H 或重新打开 ClearBar 即可恢复。"
+            "value": "快速唤出隐藏的菜单栏图标"
           }
         }
       }
@@ -716,7 +446,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "项目主页"
+            "value": "GitHub 项目主页"
+          }
+        }
+      }
+    },
+    "Put icons you want to hide on the separator's left. Keep ClearBar and must-see icons on its right.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把想隐藏的图标放在分隔符左侧；ClearBar 和必须常看的图标保持在右侧。"
           }
         }
       }
@@ -726,17 +466,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "临时显示应用"
+            "value": "快速唤出"
           }
         }
       }
     },
-    "Quick Peek (%lld)": {
+    "Quick Peek Duration": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "快速唤出 (%lld)"
+            "value": "快速唤出时长"
           }
         }
       }
@@ -751,112 +491,22 @@
         }
       }
     },
-    "Relaunch ClearBar": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重启 ClearBar"
-          }
-        }
-      }
-    },
-    "Reload": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重载"
-          }
-        }
-      }
-    },
-    "Reload Menu Bar": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重载菜单栏"
-          }
-        }
-      }
-    },
-    "Restart MenuBarAgent": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重启 MenuBarAgent"
-          }
-        }
-      }
-    },
-    "Restore": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "立即恢复"
-          }
-        }
-      }
-    },
-    "Running (%lld)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "运行中 (%lld)"
-          }
-        }
-      }
-    },
-    "Running apps only": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅显示运行中应用"
-          }
-        }
-      }
-    },
-    "Running · Hidden": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "运行中 · 已隐藏"
-          }
-        }
-      }
-    },
-    "Running · Shown": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "运行中 · 已显示"
-          }
-        }
-      }
-    },
-    "Set Menu Bar App Visibility": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置菜单栏应用显示"
-          }
-        }
-      }
-    },
     "Settings": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "设置"
+          }
+        }
+      }
+    },
+    "Shortcuts & Peek": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键与唤出"
           }
         }
       }
@@ -871,42 +521,12 @@
         }
       }
     },
-    "Show Menu Bar App Temporarily": {
+    "Shown until you hide it": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "临时显示菜单栏应用"
-          }
-        }
-      }
-    },
-    "Show or hide a specific app in the macOS menu bar.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示或隐藏指定应用在 macOS 菜单栏中的图标。"
-          }
-        }
-      }
-    },
-    "Shown Temporarily (%lld)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "临时显示中 (%lld)"
-          }
-        }
-      }
-    },
-    "Status": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "状态"
+            "value": "保持显示，直到你手动隐藏"
           }
         }
       }
@@ -921,72 +541,32 @@
         }
       }
     },
-    "System & Shortcuts": {
+    "Temporarily reveal the ClearBar hidden zone, then hide it again automatically.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "系统与快捷键"
+            "value": "临时显示 ClearBar 隐藏区，然后自动重新隐藏。"
           }
         }
       }
     },
-    "System record includes another app (%@). Click Fix to reset it.": {
+    "The separator is not positioned correctly. Command-drag it so the ClearBar icon stays on its right, then try again.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "系统记录中混入了其他应用（%@）。点击「修复」以重置记录。"
+            "value": "分隔符位置不正确。请按住 Command 拖动分隔符，让 ClearBar 图标保持在它的右侧，然后再试。"
           }
         }
       }
     },
-    "System record points to an old path: %@. Click Fix to reset it and relaunch the app.": {
+    "The separator is on the wrong side of ClearBar. Command-drag it so the ClearBar icon remains visible on its right.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "系统记录指向旧路径：%@。点击「修复」将重置记录并重启该应用。"
-          }
-        }
-      }
-    },
-    "Temporarily show %@ in the menu bar": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在菜单栏临时显示 %@"
-          }
-        }
-      }
-    },
-    "Temporarily show a hidden app in the menu bar and hide it again automatically.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在菜单栏临时显示一个已隐藏的应用，并在指定时间后自动重新隐藏。"
-          }
-        }
-      }
-    },
-    "Temporarily shown": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "临时显示中"
-          }
-        }
-      }
-    },
-    "Toggle": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换"
+            "value": "分隔符位于 ClearBar 的错误一侧。请按住 Command 拖动它，让 ClearBar 图标保持在其右侧可见。"
           }
         }
       }
@@ -997,56 +577,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "切换极简模式"
-          }
-        }
-      }
-    },
-    "Turn Off": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭"
-          }
-        }
-      }
-    },
-    "Turn On": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启"
-          }
-        }
-      }
-    },
-    "Unpin from Clean Mode": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消极简模式始终显示"
-          }
-        }
-      }
-    },
-    "Update": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新"
-          }
-        }
-      }
-    },
-    "Version %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前版本 %@"
           }
         }
       }
@@ -1081,12 +611,22 @@
         }
       }
     },
-    "macOS stores Menu Bar app switches in a protected system file. Quit and reopen ClearBar after granting access.": {
+    "macOS did not apply the menu bar layout change.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS 将「在菜单栏中允许」的开关保存在受保护的系统文件中。开启权限后需要重启 ClearBar 才能生效。"
+            "value": "macOS 没有应用这次菜单栏布局变更。"
+          }
+        }
+      }
+    },
+    "macOS has not finished placing the menu bar items yet. Try again in a moment.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 尚未完成菜单栏图标布局，请稍后再试。"
           }
         }
       }

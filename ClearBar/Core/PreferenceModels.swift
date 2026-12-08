@@ -1,4 +1,8 @@
-import AppKit
+// [INPUT]: 依赖 Foundation 的 Locale/Bundle/UserDefaults 与 SwiftUI 的 LocalizedStringKey
+// [OUTPUT]: 提供 AppLanguageMode、L10n、AutoRehideOption、AppThemeMode
+// [POS]: Core 层的用户偏好值对象，不持有菜单栏几何状态
+// [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+
 import Foundation
 import SwiftUI
 
@@ -39,7 +43,6 @@ nonisolated enum AppLanguageMode: String, CaseIterable, Identifiable, Sendable {
         case .simplifiedChinese: "简体中文"
         }
     }
-
 }
 
 nonisolated enum L10n {
@@ -50,52 +53,7 @@ nonisolated enum L10n {
     }
 }
 
-enum TrackedAppIssue: Hashable, Sendable {
-    case pathMismatch(recordedPath: String)
-    case crossAppBinding(foreignTarget: String)
-
-    var shortLabel: String {
-        switch self {
-        case .pathMismatch:
-            return L10n.string("Path mismatch — switch may not work")
-        case .crossAppBinding(let target):
-            return L10n.string("Mismatched entry (\(target))")
-        }
-    }
-
-    var helpText: String {
-        switch self {
-        case .pathMismatch(let path):
-            return L10n.string("System record points to an old path: \(path). Click Fix to reset it and relaunch the app.")
-        case .crossAppBinding(let target):
-            return L10n.string("System record includes another app (\(target)). Click Fix to reset it.")
-        }
-    }
-}
-
-struct TrackedAppItem: Identifiable, Hashable, Sendable {
-    var id: String { bundleID }
-    let bundleID: String
-    let name: String
-    let appURL: URL?
-    let isAllowed: Bool
-    let isRunning: Bool
-    let pid: pid_t?
-    let issue: TrackedAppIssue?
-
-    @MainActor
-    func loadIcon() -> NSImage {
-        if let appURL, FileManager.default.fileExists(atPath: appURL.path) {
-            return NSWorkspace.shared.icon(forFile: appURL.path)
-        }
-        if let fallbackURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
-            return NSWorkspace.shared.icon(forFile: fallbackURL.path)
-        }
-        return NSImage(systemSymbolName: "app.dashed", accessibilityDescription: name) ?? NSImage()
-    }
-}
-
-enum AutoRehideOption: Int, CaseIterable, Identifiable {
+enum AutoRehideOption: Int, CaseIterable, Identifiable, Sendable {
     case seconds15 = 15
     case seconds30 = 30
     case seconds60 = 60
@@ -111,10 +69,9 @@ enum AutoRehideOption: Int, CaseIterable, Identifiable {
         case .manual: "Manual"
         }
     }
-
 }
 
-enum AppThemeMode: String, CaseIterable, Identifiable {
+enum AppThemeMode: String, CaseIterable, Identifiable, Sendable {
     case auto = "auto"
     case light = "light"
     case dark = "dark"

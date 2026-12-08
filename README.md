@@ -1,48 +1,78 @@
 <div align="center">
   <img src="assets/logo.svg" alt="ClearBar Logo" width="112" height="112" />
   <h1>ClearBar</h1>
-  <p><strong>A lightweight remote for macOS 27's native menu bar switches.</strong></p>
-  <p>macOS 27+ · Zero Screen Recording · Zero Accessibility · No Background Daemon · MIT</p>
+  <p><strong>A lightweight geometry-based menu bar hider for macOS 15.</strong></p>
+  <p>macOS 15+ · Zero Screen Recording · Zero Accessibility · Zero Full Disk Access · MIT</p>
 </div>
+
+## What this version is
+
+This is the macOS 15 compatibility edition of ClearBar. The original implementation was written for macOS 26/27's native menu bar allow-list (`group.com.apple.controlcenter` and `MenuBarAgent`). macOS 15 does not contain that backend, so this edition replaces it with a different, older-compatible mechanism:
+
+1. ClearBar creates a thin separator status item.
+2. You Command-drag that separator once. Icons to its left form the hidden zone; icons to its right remain visible.
+3. When Clean Mode is enabled, the separator expands to roughly twice the width of the widest attached display, physically pushing everything to its left off-screen.
+4. When Clean Mode is disabled, the separator shrinks again and macOS reflows the hidden icons into view.
+
+This is a geometric hiding technique. It does not inspect, terminate, inject into, or modify other applications.
 
 ## Features
 
-- **Quick Peek** — Temporarily show hidden running apps and auto-hide them after 15s, 30s, 60s, or manually.
-- **All Apps** — Toggle any app's native macOS Menu Bar visibility in one place. The list mirrors exactly what System Settings shows; ClearBar never adds or removes entries on its own.
-- **Fix Mismatched Records** — If macOS binds an app's menu bar slot to a different app or an old build path (flagged with a warning), **Fix** resets that one record and relaunches the app after you confirm.
-- **Clean Mode (`⌃⌥H`)** — Hide all third-party icons and ClearBar in one tap while keeping pinned apps visible. Press `⌃⌥H` or reopen ClearBar to restore (snapshots are persisted so even after a force-quit or reboot, reopening ClearBar lets you restore immediately).
-- **Spotlight Actions (`⌘ + 3`)** — Trigger Clean Mode, Quick Peek, or per-app switches directly from Spotlight without keeping ClearBar open.
-- **Native Polish** — Auto / Light / Dark appearance and instant English / 简体中文 switching.
-- **Update Check** — Manually check GitHub Releases from Settings. ClearBar only tells you a new version exists and opens the release page; it never downloads or installs anything by itself.
+- **Clean Mode (`⌃⌥H`)** — Hide or restore every icon in the hidden zone with one global shortcut.
+- **Quick Peek** — Temporarily reveal the hidden zone and automatically hide it again after 15s, 30s, 60s, or when you choose to hide it manually.
+- **Multi-display safe** — The hidden separator length is computed from the widest attached screen and recomputed after display changes.
+- **Spotlight Actions** — Toggle Clean Mode or trigger Quick Peek through App Intents / Spotlight when the installed build is visible to the system.
+- **Native polish** — Auto / Light / Dark appearance and English / 简体中文 interface switching.
+- **Launch at Login** — Optional, managed through `SMAppService` and visible in System Settings.
+- **Update Check** — Manually checks GitHub Releases only when requested; it never downloads or installs anything by itself.
+
+## Important limitation
+
+macOS 15 has no public or private system-wide per-app switch for third-party menu bar icons. Consequently, this edition **cannot toggle one arbitrary app's icon independently**. Hidden-zone membership is positional:
+
+- left of the ClearBar separator = hidden by Clean Mode
+- right of the separator = always visible
+
+Keep ClearBar itself and must-see icons on the right side. Newly launched apps often appear on the left and therefore join the hidden zone automatically.
 
 ## Install & Build
 
-**From Releases:** Download `ClearBar.zip` from [GitHub Releases](https://github.com/limingming66/clear-bar/releases), move `ClearBar.app` to `/Applications`, and grant **Full Disk Access** on first launch.
-
-**From Source (Xcode 27+):**
+**Requirements:** macOS 15.0+ and Xcode 16+.
 
 ```bash
-make run      # Build build/ClearBarDev.app and launch
-make build    # Build Debug bundle
+make run      # Build build/ClearBarDev.app and launch it
+make build    # Build the Debug bundle
 make release  # Clean Release build + build/ClearBar.zip
 make clean    # Remove build artifacts
 ```
 
-> Note: Spotlight Actions (`⌘ + 3`) require a build signed with an Apple certificate (such as the prebuilt Release); ad-hoc local builds won't appear in Spotlight.
+The app is sandboxed. Local builds are signed ad hoc, so macOS may require the usual right-click → Open step when launching a copied Release build for the first time.
 
-## Permissions & Compatibility
+## One-time setup
 
-ClearBar only needs **Full Disk Access** to read and update macOS's native Control Center menu bar list (`group.com.apple.controlcenter.plist`, verified on macOS 27.0). That file uses an undocumented format, so future macOS versions may break compatibility.
+1. Launch ClearBar and leave Clean Mode off.
+2. Find the thin vertical separator next to the ClearBar menu bar icon.
+3. Hold `⌘` and drag that separator.
+4. Put icons you want hidden on the separator's left. Keep ClearBar and icons you always need on its right.
+5. Press `⌃⌥H` or click **Hide** in ClearBar.
 
-- **Distribution:** Because it accesses a protected Group Container outside the App Sandbox, ClearBar is distributed directly via Developer ID rather than the Mac App Store.
-- **What it changes:** Normally only the `isAllowed` switch of existing entries. The sole exception is **Fix**, which deletes the single mismatched record you confirmed.
-- **Backup:** Before its first edit, ClearBar saves a one-time snapshot of the original plist to `~/Library/Application Support/ClearBar/controlcenter-backup.plist`. It is not refreshed afterwards, so it may not match a newer macOS version.
-- **Network:** None in the background. The only request is to the GitHub Releases API when you click **Check for Updates**.
-- **Other permissions:** Never requests Screen Recording or Accessibility.
+If the separator is ever arranged incorrectly, reopening ClearBar restores the hidden icons immediately and the app explains how to correct the arrangement.
 
-### If the menu bar stays hidden
+## Privacy & permissions
 
-If ClearBar is force-quit or crashes while Clean Mode is on, reopen ClearBar (from Spotlight or Finder) or press `⌃⌥H` to restore the hidden icons.
+- **Full Disk Access:** not required
+- **Accessibility:** not required
+- **Screen Recording:** not required
+- **Input Monitoring:** not required
+- **Background daemon/helper:** none
+- **Sandbox:** enabled
+- **Network:** only outbound HTTPS when you manually click **Check for Updates**
+
+The global shortcut uses Carbon's `RegisterEventHotKey`, which does not require Accessibility or Input Monitoring permission.
+
+## Failure behavior
+
+The hiding state is fail-open. If ClearBar quits or crashes, its separator disappears from the menu bar and macOS automatically brings the hidden icons back. ClearBar also shrinks the separator during normal termination before exiting.
 
 ## Author
 

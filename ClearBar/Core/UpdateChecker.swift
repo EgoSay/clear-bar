@@ -1,3 +1,8 @@
+// [INPUT]: 依赖 Foundation 的 URLSession/JSONDecoder 与 ProjectInfo 的仓库信息
+// [OUTPUT]: 提供 UpdateChecker 的手动 GitHub Release 检查与版本比较
+// [POS]: Core 层的更新查询边界，唯一发起网络请求的模块
+// [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+
 import Foundation
 
 /// 通过 GitHub Releases 检查新版本。仅在用户手动触发时联网，不下载、不安装任何内容。

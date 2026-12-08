@@ -1,0 +1,341 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000065 /* ClearBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* ClearBarApp.swift */; };
+		000000000000000000000067 /* ClearBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* ClearBarStore.swift */; };
+		000000000000000000000069 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* GlobalHotKey.swift */; };
+		00000000000000000000006B /* MenuBarGeometryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* MenuBarGeometryController.swift */; };
+		00000000000000000000006D /* PreferenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* PreferenceModels.swift */; };
+		00000000000000000000006F /* ProjectInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* ProjectInfo.swift */; };
+		000000000000000000000071 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* UpdateChecker.swift */; };
+		000000000000000000000073 /* ClearBarIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000072 /* ClearBarIntents.swift */; };
+		000000000000000000000075 /* MenuBarGuideViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000074 /* MenuBarGuideViews.swift */; };
+		000000000000000000000077 /* PopoverRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000076 /* PopoverRootView.swift */; };
+		000000000000000000000079 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000078 /* SettingsView.swift */; };
+		00000000000000000000007B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007A /* Assets.xcassets */; };
+		00000000000000000000007D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000007C /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000064 /* ClearBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearBarApp.swift; sourceTree = "<group>"; };
+		000000000000000000000066 /* ClearBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearBarStore.swift; sourceTree = "<group>"; };
+		000000000000000000000068 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
+		00000000000000000000006A /* MenuBarGeometryController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarGeometryController.swift; sourceTree = "<group>"; };
+		00000000000000000000006C /* PreferenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceModels.swift; sourceTree = "<group>"; };
+		00000000000000000000006E /* ProjectInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectInfo.swift; sourceTree = "<group>"; };
+		000000000000000000000070 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		000000000000000000000072 /* ClearBarIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearBarIntents.swift; sourceTree = "<group>"; };
+		000000000000000000000074 /* MenuBarGuideViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarGuideViews.swift; sourceTree = "<group>"; };
+		000000000000000000000076 /* PopoverRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverRootView.swift; sourceTree = "<group>"; };
+		000000000000000000000078 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		00000000000000000000007A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = wrapper.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000007C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		00000000000000000000007E /* ClearBar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClearBar.entitlements; sourceTree = "<group>"; };
+		00000000000000000000000A /* ClearBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClearBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		000000000000000000000005 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* ClearBarApp.swift */,
+				000000000000000000000066 /* ClearBarStore.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000068 /* GlobalHotKey.swift */,
+				00000000000000000000006A /* MenuBarGeometryController.swift */,
+				00000000000000000000006C /* PreferenceModels.swift */,
+				00000000000000000000006E /* ProjectInfo.swift */,
+				000000000000000000000070 /* UpdateChecker.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000072 /* ClearBarIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000074 /* MenuBarGuideViews.swift */,
+				000000000000000000000076 /* PopoverRootView.swift */,
+				000000000000000000000078 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000007A /* Assets.xcassets */,
+				00000000000000000000007C /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000FF /* ClearBar */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005 /* App */,
+				000000000000000000000006 /* Core */,
+				000000000000000000000007 /* Intents */,
+				000000000000000000000008 /* Views */,
+				000000000000000000000009 /* Resources */,
+				00000000000000000000007E /* ClearBar.entitlements */,
+			);
+			path = ClearBar;
+			sourceTree = "<group>";
+		};
+		000000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000A /* ClearBar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000FE = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000FF /* ClearBar */,
+				000000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000004 /* ClearBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000029 /* Build configuration list for PBXNativeTarget "ClearBar" */;
+			buildPhases = (
+				000000000000000000000014 /* Sources */,
+				000000000000000000000015 /* Frameworks */,
+				000000000000000000000016 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClearBar;
+			productName = ClearBar;
+			productReference = 00000000000000000000000A /* ClearBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000003 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					000000000000000000000004 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000028 /* Build configuration list for PBXProject "ClearBar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 0000000000000000000000FE;
+			productRefGroup = 000000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000004 /* ClearBar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000015 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000007B /* Assets.xcassets in Resources */,
+				00000000000000000000007D /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000065 /* ClearBarApp.swift in Sources */,
+				000000000000000000000067 /* ClearBarStore.swift in Sources */,
+				000000000000000000000069 /* GlobalHotKey.swift in Sources */,
+				00000000000000000000006B /* MenuBarGeometryController.swift in Sources */,
+				00000000000000000000006D /* PreferenceModels.swift in Sources */,
+				00000000000000000000006F /* ProjectInfo.swift in Sources */,
+				000000000000000000000071 /* UpdateChecker.swift in Sources */,
+				000000000000000000000073 /* ClearBarIntents.swift in Sources */,
+				000000000000000000000075 /* MenuBarGuideViews.swift in Sources */,
+				000000000000000000000077 /* PopoverRootView.swift in Sources */,
+				000000000000000000000079 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000001E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		00000000000000000000001F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+			};
+			name = Release;
+		};
+		000000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = ClearBar/ClearBar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClearBar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("@executable_path/../Frameworks",);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.limingming66.ClearBar.dev;
+				PRODUCT_DISPLAY_NAME = "ClearBar Dev";
+				PRODUCT_NAME = ClearBarDev;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = ClearBar/ClearBar.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClearBar/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ClearBar";
+				LD_RUNPATH_SEARCH_PATHS = ("@executable_path/../Frameworks",);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.limingming66.ClearBar;
+				PRODUCT_DISPLAY_NAME = ClearBar;
+				PRODUCT_NAME = ClearBar;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000028 /* Build configuration list for PBXProject "ClearBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000001E /* Debug */,
+				00000000000000000000001F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000029 /* Build configuration list for PBXNativeTarget "ClearBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000020 /* Debug */,
+				000000000000000000000021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 000000000000000000000003 /* Project object */;
+}

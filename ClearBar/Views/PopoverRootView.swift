@@ -1,12 +1,15 @@
-import AppKit
+// [INPUT]: 依赖 ClearBarStore 的状态机与 MenuBarGuideViews 的共享视觉组件
+// [OUTPUT]: 提供 PopoverRootView 主弹窗
+// [POS]: Views 层的主交互页面，只表达状态并调用 Store，不直接操作 NSStatusItem
+// [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+
 import SwiftUI
 
 struct PopoverRootView: View {
     @Bindable var store: ClearBarStore
-    @Environment(\.dismiss) private var dismiss
 
     @State private var isShowingSettings = false
-    @State private var isCleanModeHovered = false
+    @State private var isPrimaryHovered = false
     @State private var isSettingsHovered = false
 
     var body: some View {
@@ -35,13 +38,8 @@ struct PopoverRootView: View {
         .preferredColorScheme(preferredColorScheme)
         .animation(.spring(response: 0.34, dampingFraction: 0.86), value: isShowingSettings)
         .onAppear {
-            store.hasEverOpenedPopover = true
-            store.isEphemeralIntentLaunch = false
             store.applyAppearance()
-            store.refresh()
-        }
-        .onDisappear {
-            isShowingSettings = false
+            store.refreshArrangementStatus()
         }
     }
 
@@ -53,8 +51,6 @@ struct PopoverRootView: View {
         }
     }
 
-    // MARK: - Main Page
-
     private var mainPage: some View {
         VStack(alignment: .leading, spacing: 0) {
             headerView
@@ -62,43 +58,38 @@ struct PopoverRootView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 8)
 
-            if !store.hasFullDiskAccess {
-                HairlineDivider()
-                fullDiskAccessBanner
-                    .padding(12)
-            } else {
-                cleanModeCard
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 12)
+            primaryCard
+                .padding(.horizontal, 12)
+                .padding(.bottom, 10)
 
-                if store.pendingRestoreSnapshotCount > 0 && !store.isCleanMode {
-                    unrestoredSnapshotBanner
-                        .padding(.horizontal, 12)
-                        .padding(.bottom, 8)
-                }
-
-                if let error = store.errorMessage {
-                    errorBanner(error)
-                        .padding(.horizontal, 12)
-                        .padding(.bottom, 8)
-                }
-
-                modeSwitchBar
+            if let error = store.errorMessage {
+                errorBanner(error)
                     .padding(.horizontal, 12)
                     .padding(.bottom, 8)
-
-                AppListSectionView(store: store)
-
-                HairlineDivider()
-
-                quietFooterStrip
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
             }
+
+            ArrangementWarningView(status: store.arrangementStatus)
+                .padding(.horizontal, 12)
+                .padding(.bottom, store.arrangementStatus == .invalid ? 8 : 0)
+
+            MenuBarGuideCard()
+                .padding(.horizontal, 12)
+                .padding(.bottom, 10)
+
+            HairlineDivider()
+
+            HStack {
+                PrivacyStrip()
+                Spacer()
+                Text("macOS 15+")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(.quaternary)
+                    .monospacedDigit()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
         }
     }
-
-    // MARK: - Header
 
     private var headerView: some View {
         HStack(spacing: 8) {
@@ -134,126 +125,84 @@ struct PopoverRootView: View {
         }
     }
 
-    // MARK: - Clean Mode Card
+    private var primaryCard: some View {
+        VStack(spacing: 0) {
+            Button {
+                performPrimaryAction()
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: statusIconName)
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(isPrimaryHovered ? .primary : .secondary)
+                        .frame(width: 22)
 
-    private var cleanModeCard: some View {
-        let pinned = store.pinnedItems
-        let pinnedNames = store.pinnedAppNames
-        let visiblePinned = Array(pinned.prefix(4))
-        let overflowCount = max(0, pinned.count - visiblePinned.count)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(statusTitle)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.primary)
 
-        let helpMessage: String = {
-            if store.runningIssueCount > 0 {
-                return L10n.string("\(store.runningIssueCount) running app(s) have a path mismatch and may not hide in Clean Mode. Switch to All Apps to fix them.")
-            }
-            if pinnedNames.isEmpty {
-                return L10n.string("Hide all third-party icons and ClearBar. Press ⌃⌥H or reopen ClearBar to restore.")
-            }
-            let formatter = ListFormatter()
-            formatter.locale = store.languageMode.locale
-            let joined = formatter.string(from: pinnedNames) ?? pinnedNames.joined(separator: ", ")
-            return L10n.string("Pinned in Clean Mode: \(joined). All other icons will hide. Press ⌃⌥H or reopen ClearBar to restore.")
-        }()
-
-        return Button {
-            dismiss()
-            store.enterCleanMode()
-        } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    Image(systemName: "eye.slash")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(isCleanModeHovered ? .primary : .secondary)
-
-                    Text("Clean Mode")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.primary)
-
-                    if store.runningIssueCount > 0 {
-                        Text("\(store.runningIssueCount) issues")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(.orange)
-                            .monospacedDigit()
-                    }
-
-                    Spacer(minLength: 4)
-
-                    ShortcutKeycap(text: "⌃⌥H")
-                }
-
-                HStack(spacing: 8) {
-                    if pinned.isEmpty {
-                        Text("Hide all icons. Pin apps below to keep them.")
-                            .font(.system(size: 11))
-                            .foregroundStyle(.tertiary)
-                            .lineLimit(1)
-                        Spacer(minLength: 0)
-                    } else {
-                        Text("Keep pinned apps and hide the rest")
+                        Text(statusSubtitle)
                             .font(.system(size: 11))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
-
-                        Spacer(minLength: 8)
-
-                        HStack(spacing: 4) {
-                            HStack(spacing: -4) {
-                                ForEach(Array(visiblePinned.enumerated()), id: \.element.id) { index, item in
-                                    Image(nsImage: item.loadIcon())
-                                        .resizable()
-                                        .interpolation(.high)
-                                        .frame(width: 20, height: 20)
-                                        .shadow(color: .black.opacity(0.14), radius: 2, y: 1)
-                                        .zIndex(Double(index))
-                                }
-                            }
-
-                            if overflowCount > 0 {
-                                Text("+\(overflowCount)")
-                                    .font(.system(size: 11, weight: .medium, design: .rounded))
-                                    .foregroundStyle(.secondary)
-                                    .monospacedDigit()
-                            }
-                        }
                     }
+
+                    Spacer(minLength: 8)
+
+                    Text(primaryActionTitle)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(Color.accentColor)
+
+                    ShortcutKeycap(text: "⌃⌥H")
                 }
-                .frame(minHeight: 20)
+                .padding(12)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.primary.opacity(isPrimaryHovered ? 0.085 : 0.05))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(Color.primary.opacity(isPrimaryHovered ? 0.12 : 0.07), lineWidth: 1)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
-            .padding(12)
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Color.primary.opacity(isCleanModeHovered ? 0.085 : 0.045))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Color.primary.opacity(isCleanModeHovered ? 0.12 : 0.07), lineWidth: 1)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .buttonStyle(.plain)
+            .onHover { isPrimaryHovered = $0 }
+            .animation(.easeOut(duration: 0.15), value: isPrimaryHovered)
+
+            if store.isCleanMode {
+                quickPeekRow
+                    .padding(.top, 8)
+            }
         }
-        .buttonStyle(.plain)
-        .onHover { isCleanModeHovered = $0 }
-        .animation(.easeOut(duration: 0.15), value: isCleanModeHovered)
-        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: pinned.map(\.bundleID))
-        .help(helpMessage)
     }
 
-    // MARK: - Mode Switch & Footer
+    private var quickPeekRow: some View {
+        TimelineView(.periodic(from: .now, by: 1.0)) { context in
+            HStack(spacing: 8) {
+                Image(systemName: "timer")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
 
-    private var modeSwitchBar: some View {
-        Picker("", selection: $store.filterMode) {
-            Text("Quick Peek (\(store.hiddenRunningCount))").tag(AppFilterMode.hidden)
-            Text("All Apps (\(store.allTrackedCount))").tag(AppFilterMode.all)
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-        .controlSize(.small)
-        .monospacedDigit()
-        .frame(maxWidth: .infinity)
-    }
+                if store.isQuickPeekActive {
+                    if let seconds = store.remainingSeconds(at: context.date) {
+                        Text("Hiding in \(seconds)s")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(Color.accentColor)
+                            .monospacedDigit()
+                    } else {
+                        Text("Shown until you hide it")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(Color.accentColor)
+                    }
+                } else {
+                    Text("Quick Peek")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+                }
 
-    private var quietFooterStrip: some View {
-        HStack(spacing: 8) {
-            if store.filterMode == .hidden {
+                Spacer(minLength: 6)
+
                 Menu {
                     ForEach(AutoRehideOption.allCases) { option in
                         Button {
@@ -267,135 +216,71 @@ struct PopoverRootView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "timer")
-                            .font(.system(size: 11))
-                        Text(store.autoRehide.localizedKey)
-                            .font(.system(size: 11))
-                            .monospacedDigit()
-                    }
-                    .foregroundStyle(.secondary)
+                    Text(store.autoRehide.localizedKey)
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
                 }
                 .menuStyle(.borderlessButton)
                 .fixedSize()
-                .help("Change how long temporarily shown icons stay visible")
+                .help("Change how long revealed icons stay visible")
 
-                Spacer(minLength: 4)
-
-                Text("Running apps only")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
-            } else {
-                Text("Changes sync with System Settings")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-
-                Spacer(minLength: 4)
-
-                Text("\(store.allRunningCount) running")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.tertiary)
-                    .monospacedDigit()
+                Button(store.isQuickPeekActive ? "Hide Now" : "Peek") {
+                    if store.isQuickPeekActive {
+                        store.enterCleanMode()
+                    } else {
+                        store.quickPeek()
+                    }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.mini)
             }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.accentColor.opacity(store.isQuickPeekActive ? 0.1 : 0.055))
+            )
         }
     }
 
-    // MARK: - Banners
+    private var statusIconName: String {
+        if store.isQuickPeekActive { return "eye" }
+        return store.isCleanMode ? "eye.slash" : "eye"
+    }
+
+    private var statusTitle: LocalizedStringKey {
+        if store.isQuickPeekActive { return "Quick Peek" }
+        return store.isCleanMode ? "Clean Mode On" : "Clean Mode Off"
+    }
+
+    private var statusSubtitle: LocalizedStringKey {
+        if store.isQuickPeekActive { return "Hidden-zone icons are temporarily visible" }
+        return store.isCleanMode
+            ? "Icons left of the separator are hidden"
+            : "Hidden-zone icons are visible"
+    }
+
+    private var primaryActionTitle: LocalizedStringKey {
+        if store.isQuickPeekActive { return "Hide Now" }
+        return store.isCleanMode ? "Show" : "Hide"
+    }
+
+    private func performPrimaryAction() {
+        if store.isQuickPeekActive {
+            store.enterCleanMode()
+        } else {
+            store.toggleCleanMode()
+        }
+    }
 
     private func errorBanner(_ error: String) -> some View {
         Text(error)
             .font(.system(size: 11))
             .foregroundStyle(.red)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-    }
-
-    private var unrestoredSnapshotBanner: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "arrow.uturn.backward.circle.fill")
-                .font(.system(size: 13))
-                .foregroundStyle(Color.accentColor)
-            Text("\(store.pendingRestoreSnapshotCount) icons were hidden in Clean Mode")
-                .font(.system(size: 11))
-                .foregroundStyle(.primary)
-                .monospacedDigit()
-            Spacer()
-            Button("Restore") {
-                store.exitCleanMode()
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.mini)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-    }
-
-    private var fullDiskAccessBanner: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("Full Disk Access Required", systemImage: "lock.shield")
-                .font(.system(size: 13, weight: .semibold))
-
-            Text("macOS stores Menu Bar app switches in a protected system file. Quit and reopen ClearBar after granting access.")
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            if let error = store.errorMessage {
-                Text(error)
-                    .font(.system(size: 11))
-                    .foregroundStyle(.orange)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            HStack(spacing: 8) {
-                Button("Open Privacy Settings") {
-                    store.openFullDiskAccessSettings()
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
-
-                Button("Relaunch ClearBar") {
-                    store.relaunchSelf()
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-            }
-            .padding(.top, 4)
-        }
-        .padding(12)
-        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-    }
-}
-
-struct HairlineDivider: View {
-    var body: some View {
-        Rectangle()
-            .fill(Color.primary.opacity(0.08))
-            .frame(height: 1)
-    }
-}
-
-/// 统一的快捷键按键帽样式（Clean Mode 卡片与设置页共用）
-struct ShortcutKeycap: View {
-    let text: String
-
-    var body: some View {
-        Text(text)
-            .font(.system(size: 11, weight: .medium, design: .rounded))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.primary.opacity(0.07))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .stroke(Color.primary.opacity(0.08), lineWidth: 0.5)
-            )
     }
 }
