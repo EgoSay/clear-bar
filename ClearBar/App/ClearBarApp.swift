@@ -46,6 +46,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !registerHotKey(store.keyboardShortcut) {
             store.shortcutErrorMessage = L10n.string("Could not register this shortcut. Another app or macOS may already use it.")
         }
+
+        presentControlPanelOnboardingIfNeeded(controller: controller)
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -56,6 +58,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
+    }
+
+    private func presentControlPanelOnboardingIfNeeded(controller: MenuBarGeometryController) {
+        let onboardingKey = "hasShownControlPanelOnboarding"
+        guard !UserDefaults.standard.bool(forKey: onboardingKey) else { return }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            controller.showPopover()
+            UserDefaults.standard.set(true, forKey: onboardingKey)
+        }
     }
 
     private func registerHotKey(_ shortcut: KeyboardShortcut) -> Bool {

@@ -371,6 +371,26 @@
         }
       }
     },
+    "Left-click ClearBar to hide or restore. Right-click it to open this panel.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左键点击 ClearBar 隐藏或恢复。右键点击打开此面板。"
+          }
+        }
+      }
+    },
+    "Left-click to hide or show. Right-click for ClearBar settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左键点击隐藏或显示。右键点击打开 ClearBar 设置。"
+          }
+        }
+      }
+    },
     "License": {
       "localizations": {
         "zh-Hans": {

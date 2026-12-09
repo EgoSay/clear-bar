@@ -125,6 +125,7 @@ final class ClearBarStore {
                 try await self.enterCleanModeAsync()
             } catch {
                 self.errorMessage = error.localizedDescription
+                self.geometryController?.showPopover()
             }
         }
     }
@@ -153,6 +154,7 @@ final class ClearBarStore {
                 try await self.exitCleanModeAsync()
             } catch {
                 self.errorMessage = error.localizedDescription
+                self.geometryController?.showPopover()
             }
         }
     }

@@ -24,6 +24,10 @@ struct MenuBarGuideCard: View {
                 number: "3",
                 text: "New app icons usually appear on the left, so they join the hidden zone automatically."
             )
+            GuideStepRow(
+                number: "4",
+                text: "Left-click ClearBar to hide or restore. Right-click it to open this panel."
+            )
         }
         .padding(12)
         .background(

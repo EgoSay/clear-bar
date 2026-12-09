@@ -92,7 +92,7 @@ final class MenuBarGeometryController: NSObject {
 
     func closePopover() {
         guard popover.isShown else { return }
-        popover.performClose(nil)
+        popover.close()
     }
 
     func prepareForTermination() {
@@ -113,8 +113,8 @@ final class MenuBarGeometryController: NSObject {
         button.imagePosition = .imageOnly
         button.target = self
         button.action = #selector(controlItemClicked)
-        button.sendAction(on: [.leftMouseUp])
-        button.toolTip = "ClearBar"
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        button.toolTip = L10n.string("Left-click to hide or show. Right-click for ClearBar settings.")
     }
 
     private func configureSeparatorItem() {
@@ -150,14 +150,27 @@ final class MenuBarGeometryController: NSObject {
     }
 
     @objc private func controlItemClicked() {
-        store?.refreshArrangementStatus()
+        handleControlClick(isRightClick: NSApp.currentEvent?.type == .rightMouseUp)
+    }
 
-        if popover.isShown {
-            closePopover()
+    private func handleControlClick(isRightClick: Bool) {
+        guard let store else { return }
+        store.refreshArrangementStatus()
+
+        if isRightClick {
+            if popover.isShown {
+                closePopover()
+            } else {
+                showPopover()
+            }
             return
         }
 
-        showPopover()
+        if store.isQuickPeekActive {
+            store.enterCleanMode()
+        } else {
+            store.toggleCleanMode()
+        }
     }
 
     private static func makeSeparatorImage() -> NSImage {
@@ -240,6 +253,10 @@ extension MenuBarGeometryController {
             ))
         case "shortcut-default":
             _ = store?.resetKeyboardShortcut()
+        case "click-left":
+            handleControlClick(isRightClick: false)
+        case "click-right":
+            handleControlClick(isRightClick: true)
         case "quit":
             NSApp.terminate(nil)
         case "dump-state":
@@ -263,6 +280,7 @@ extension MenuBarGeometryController {
             "screenWidths": screenWidths.map(Double.init),
             "shortcut": store?.keyboardShortcut.displayString ?? "",
             "shortcutError": store?.shortcutErrorMessage ?? "",
+            "popoverShown": popover.isShown,
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys]) else { return }
         try? data.write(to: debugStateURL, options: .atomic)

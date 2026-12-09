@@ -18,7 +18,7 @@ This is a geometric hiding technique. It does not inspect, terminate, inject int
 
 ## Features
 
-- **Custom Clean Mode shortcut** — Hide or restore the hidden zone globally; `⌃⌥H` is the editable default.
+- **Click or shortcut control** — Left-click the menu bar icon or use the editable `⌃⌥H` default shortcut to hide and restore the hidden zone.
 - **Quick Peek** — Temporarily reveal the hidden zone and automatically hide it again after 15s, 30s, 60s, or when you choose to hide it manually.
 - **Multi-display safe** — The hidden separator length is computed from the widest attached screen and recomputed after display changes.
 - **Spotlight Actions** — Toggle Clean Mode or trigger Quick Peek through App Intents / Spotlight when the installed build is visible to the system.
@@ -54,12 +54,13 @@ The app is sandboxed. Local builds are signed ad hoc, so macOS may require the u
 2. Find the thin vertical separator next to the ClearBar menu bar icon.
 3. Hold `⌘` and drag that separator.
 4. Put icons you want hidden on the separator's left. Keep ClearBar and icons you always need on its right.
-5. Press your Clean Mode shortcut (`⌃⌥H` by default) or click **Hide** in ClearBar.
+5. Left-click the ClearBar menu bar icon, press your shortcut (`⌃⌥H` by default), or click **Hide** in the panel.
 
 If the separator is ever arranged incorrectly, reopening ClearBar restores the hidden icons immediately and the app explains how to correct the arrangement.
 
-To customize the shortcut, open **Settings → Shortcuts & Peek**, click the shortcut keycap, press the new combination, or use the reset button to restore `⌃⌥H`. Escape cancels recording.
- If macOS or another app already reserves a combination, ClearBar keeps the previous working shortcut and explains the failure.
+Right-click the ClearBar menu bar icon whenever you need Quick Peek, settings, or update controls.
+
+To customize the shortcut, open **Settings → Shortcuts & Peek**, click the shortcut keycap, press the new combination, or use the reset button to restore `⌃⌥H`. Escape cancels recording. If macOS or another app already reserves a combination, ClearBar keeps the previous working shortcut and explains the failure.
 
 ## Privacy & permissions
 
