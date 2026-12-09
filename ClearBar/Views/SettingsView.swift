@@ -53,6 +53,8 @@ struct SettingsView: View {
                         HairlineDivider().padding(.leading, 40)
                         linkRow(id: "github", icon: "chevron.left.forwardslash.chevron.right", title: "Project on GitHub", detail: ProjectInfo.repositoryName, url: ProjectInfo.repositoryURL)
                         HairlineDivider().padding(.leading, 40)
+                        linkRow(id: "upstream", icon: "arrow.triangle.branch", title: "Original Project", detail: ProjectInfo.upstreamRepositoryName, url: ProjectInfo.upstreamRepositoryURL)
+                        HairlineDivider().padding(.leading, 40)
                         linkRow(id: "author", icon: "person", title: "Author", detail: ProjectInfo.authorName, url: ProjectInfo.authorURL)
                         HairlineDivider().padding(.leading, 40)
                         linkRow(id: "license", icon: "doc.text", title: "License", detail: "MIT", url: ProjectInfo.licenseURL)

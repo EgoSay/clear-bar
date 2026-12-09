@@ -7,7 +7,7 @@
 
 ## What this version is
 
-This is the macOS 15 compatibility edition of ClearBar. The original implementation was written for macOS 26/27's native menu bar allow-list (`group.com.apple.controlcenter` and `MenuBarAgent`). macOS 15 does not contain that backend, so this edition replaces it with a different, older-compatible mechanism:
+This is the macOS 15 compatibility edition of ClearBar. The [original implementation](https://github.com/limingming66/clear-bar) was written for macOS 26/27's native menu bar allow-list (`group.com.apple.controlcenter` and `MenuBarAgent`). macOS 15 does not contain that backend, so this edition replaces it with a different, older-compatible mechanism:
 
 1. ClearBar creates a thin separator status item.
 2. You Command-drag that separator once. Icons to its left form the hidden zone; icons to its right remain visible.
@@ -78,9 +78,14 @@ The global shortcut uses Carbon's `RegisterEventHotKey`, which does not require 
 
 The hiding state is fail-open. If ClearBar quits or crashes, its separator disappears from the menu bar and macOS automatically brings the hidden icons back. ClearBar also shrinks the separator during normal termination before exiting.
 
+## Credits & references
+
+- **[limingming66/clear-bar](https://github.com/limingming66/clear-bar)** — Marco Lee's original ClearBar, built on macOS 26/27's native menu bar backend. This repository is the macOS 15 adaptation of that project.
+- **[Hidden Bar](https://github.com/consolelabs/hidden)** — the classic open-source implementation of the expanding-separator hiding technique that this edition's geometric mechanism relies on.
+
 ## Author
 
-Marco Lee ([@limingming66](https://github.com/limingming66))
+Original project by Marco Lee ([@limingming66](https://github.com/limingming66)), adapted for macOS 15 by [@EgoSay](https://github.com/EgoSay)
 
 ## License
 

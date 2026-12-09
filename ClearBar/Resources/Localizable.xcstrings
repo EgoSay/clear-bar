@@ -451,6 +451,16 @@
         }
       }
     },
+    "Original Project": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原版项目"
+          }
+        }
+      }
+    },
     "Peek": {
       "localizations": {
         "zh-Hans": {
