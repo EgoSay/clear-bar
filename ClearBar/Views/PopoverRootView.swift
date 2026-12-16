@@ -1,4 +1,4 @@
-// [INPUT]: 依赖 ClearBarStore 的状态机与 MenuBarGuideViews 的共享视觉组件
+// [INPUT]: 依赖 ClearBarStore 的状态机和 MenuBarGuideViews
 // [OUTPUT]: 提供 PopoverRootView 主弹窗
 // [POS]: Views 层的主交互页面，只表达状态并调用 Store，不直接操作 NSStatusItem
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -75,6 +75,7 @@ struct PopoverRootView: View {
             MenuBarGuideCard()
                 .padding(.horizontal, 12)
                 .padding(.bottom, 10)
+                .disabled(store.isAdjustingLayout)
 
             HairlineDivider()
 
@@ -128,7 +129,7 @@ struct PopoverRootView: View {
     private var primaryCard: some View {
         VStack(spacing: 0) {
             Button {
-                performPrimaryAction()
+                store.toggleCleanMode()
             } label: {
                 HStack(spacing: 10) {
                     Image(systemName: statusIconName)
@@ -244,16 +245,19 @@ struct PopoverRootView: View {
     }
 
     private var statusIconName: String {
+        if store.isAdjustingLayout { return "hourglass" }
         if store.isQuickPeekActive { return "eye" }
         return store.isCleanMode ? "eye.slash" : "eye"
     }
 
     private var statusTitle: LocalizedStringKey {
+        if store.isAdjustingLayout { return "Adjusting layout" }
         if store.isQuickPeekActive { return "Quick Peek" }
         return store.isCleanMode ? "Clean Mode On" : "Clean Mode Off"
     }
 
     private var statusSubtitle: LocalizedStringKey {
+        if store.isAdjustingLayout { return "Click again to cancel" }
         if store.isQuickPeekActive { return "Hidden-zone icons are temporarily visible" }
         return store.isCleanMode
             ? "Icons left of the separator are hidden"
@@ -261,16 +265,9 @@ struct PopoverRootView: View {
     }
 
     private var primaryActionTitle: LocalizedStringKey {
+        if store.isAdjustingLayout { return "Cancel" }
         if store.isQuickPeekActive { return "Hide Now" }
         return store.isCleanMode ? "Show" : "Hide"
-    }
-
-    private func performPrimaryAction() {
-        if store.isQuickPeekActive {
-            store.enterCleanMode()
-        } else {
-            store.toggleCleanMode()
-        }
     }
 
     private func errorBanner(_ error: String) -> some View {

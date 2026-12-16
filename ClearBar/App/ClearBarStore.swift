@@ -1,6 +1,6 @@
-// [INPUT]: 依赖 MenuBarGeometryController 的几何隐藏能力、ServiceManagement 的登录项状态、AppKit 的屏幕与外观服务
-// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载 Clean Mode、Quick Peek、自定义快捷键、主题、语言和更新检查状态
-// [POS]: App 层的产品状态机；不直接写 NSStatusItem.length，所有几何操作都经 MenuBarGeometryController
+// [INPUT]: 依赖 MenuBarGeometryController 的菜单栏隐藏与恢复能力、ServiceManagement 的登录项状态、AppKit 的屏幕与外观服务
+// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载可取消的布局调整、Clean Mode、Quick Peek 与用户偏好
+// [POS]: App 层统一点击、热键、定时恢复、显示器变化与 App Intents 的隐藏请求
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
 import AppKit
@@ -13,6 +13,11 @@ enum ClearBarError: LocalizedError, Sendable {
     case arrangementInvalid
     case arrangementNotReady
     case geometryDidNotChange
+    case installRequired
+    case orderUnavailable
+    case orderNotReady
+    case noIconsOnLeft
+    case nativeUnavailable
 
     var errorDescription: String? {
         switch self {
@@ -24,6 +29,16 @@ enum ClearBarError: LocalizedError, Sendable {
             return L10n.string("macOS has not finished placing the menu bar items yet. Try again in a moment.")
         case .geometryDidNotChange:
             return L10n.string("macOS did not apply the menu bar layout change.")
+        case .installRequired:
+            return L10n.string("Move ClearBar to /Applications and reopen it there so the restore button stays visible.")
+        case .orderUnavailable:
+            return L10n.string("Click Hide and select the menu bar order file com.apple.MenuBar.plist.")
+        case .orderNotReady:
+            return L10n.string("macOS has not saved the divider position. Command-drag the divider to the left of ClearBar, then try again.")
+        case .noIconsOnLeft:
+            return L10n.string("Command-drag an app icon to the left of the divider. Keep all icons from the same app together.")
+        case .nativeUnavailable:
+            return L10n.string("macOS could not hide the icons. ClearBar left the menu bar expanded.")
         }
     }
 }
@@ -33,8 +48,11 @@ enum ClearBarError: LocalizedError, Sendable {
 final class ClearBarStore {
     static let shared = ClearBarStore()
 
-    var isCleanMode = false
-    var isQuickPeekActive = false
+    private(set) var isCleanMode = false
+    private(set) var isQuickPeekActive = false
+    var isAdjustingLayout: Bool { hideTask != nil }
+    private var shouldReveal: Bool { isAdjustingLayout || (isCleanMode && !isQuickPeekActive) }
+    private(set) var hasOrderAccess = MenuBarOrderAccess.hasBookmark
     var quickPeekDeadline: Date?
     var arrangementStatus: MenuBarArrangementStatus = .unknown
     var errorMessage: String?
@@ -68,6 +86,7 @@ final class ClearBarStore {
     var shortcutRegistrationHandler: ((KeyboardShortcut) -> Bool)?
     var shortcutRecordingStateHandler: ((Bool) -> Void)?
     private var rehideTask: Task<Void, Never>?
+    private var hideTask: Task<Void, Error>?
     private var isReady = false
 
     init() {
@@ -103,7 +122,7 @@ final class ClearBarStore {
     // MARK: - Clean Mode
 
     func toggleCleanMode() {
-        if isCleanMode {
+        if shouldReveal {
             exitCleanMode()
         } else {
             enterCleanMode()
@@ -111,61 +130,70 @@ final class ClearBarStore {
     }
 
     func toggleCleanModeAsync() async throws {
-        if isCleanMode {
-            try await exitCleanModeAsync()
+        if shouldReveal {
+            exitCleanMode()
         } else {
-            try await enterCleanModeAsync()
+            try await startHiding(allowPrompt: false).value
         }
     }
 
-    func enterCleanMode() {
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            do {
-                try await self.enterCleanModeAsync()
-            } catch {
-                self.errorMessage = error.localizedDescription
-                self.geometryController?.showPopover()
-            }
-        }
+    func enterCleanMode(allowPrompt: Bool = true) {
+        guard !isAdjustingLayout, !isCleanMode || isQuickPeekActive else { return }
+        _ = startHiding(allowPrompt: allowPrompt)
     }
 
-    func enterCleanModeAsync() async throws {
-        guard let controller = geometryController else { throw ClearBarError.controllerUnavailable }
-        guard !isCleanMode || isQuickPeekActive else { return }
-
+    private func startHiding(allowPrompt: Bool) -> Task<Void, Error> {
         errorMessage = nil
         cancelQuickPeek()
-        controller.closePopover()
-        try await waitForValidArrangement()
-
-        try? await Task.sleep(for: .milliseconds(80))
-        controller.setIconsHidden(true)
-        guard controller.isHidden else { throw ClearBarError.geometryDidNotChange }
-
-        isCleanMode = true
-        refreshArrangementStatus()
+        isCleanMode = false
+        geometryController?.closePopover()
+        let task = Task { @MainActor in
+            // A second click may already own the layout when a cancelled request resumes.
+            defer {
+                if !Task.isCancelled { hideTask = nil }
+                hasOrderAccess = MenuBarOrderAccess.hasBookmark
+            }
+            do {
+                try Task.checkCancellation()
+                guard let controller = geometryController else { throw ClearBarError.controllerUnavailable }
+                try await waitForValidArrangement()
+                try await controller.hideIcons(allowPrompt: allowPrompt)
+                try Task.checkCancellation()
+                isCleanMode = true
+                refreshArrangementStatus()
+            } catch {
+                guard !Task.isCancelled else { throw CancellationError() }
+                geometryController?.revealIcons()
+                if error is CancellationError { throw error }
+                errorMessage = error.localizedDescription
+                if allowPrompt { geometryController?.showPopover() }
+                throw error
+            }
+        }
+        hideTask = task
+        return task
     }
 
     func exitCleanMode() {
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            do {
-                try await self.exitCleanModeAsync()
-            } catch {
-                self.errorMessage = error.localizedDescription
-                self.geometryController?.showPopover()
-            }
-        }
-    }
-
-    func exitCleanModeAsync() async throws {
-        guard let controller = geometryController else { throw ClearBarError.controllerUnavailable }
+        hideTask?.cancel()
+        hideTask = nil
         errorMessage = nil
         cancelQuickPeek()
-        controller.setIconsHidden(false)
+        geometryController?.revealIcons()
         isCleanMode = false
         refreshArrangementStatus()
+    }
+
+    func forgetOrderAccess() {
+        exitCleanMode()
+        MenuBarOrderAccess.forget()
+        hasOrderAccess = false
+    }
+
+    func layoutChanged() {
+        guard shouldReveal else { return }
+        exitCleanMode()
+        enterCleanMode(allowPrompt: false)
     }
 
     // MARK: - Quick Peek
@@ -180,7 +208,7 @@ final class ClearBarStore {
         errorMessage = nil
         rehideTask?.cancel()
         controller.closePopover()
-        controller.setIconsHidden(false)
+        controller.revealIcons()
         isQuickPeekActive = true
         scheduleAutoRehide(option: duration ?? autoRehide)
     }
@@ -237,14 +265,12 @@ final class ClearBarStore {
     }
 
     func revealAfterReopen() {
-        cancelQuickPeek()
-        geometryController?.setIconsHidden(false)
-        isCleanMode = false
-        errorMessage = nil
-        refreshArrangementStatus()
+        exitCleanMode()
     }
 
     func prepareForTermination() {
+        hideTask?.cancel()
+        hideTask = nil
         cancelQuickPeek()
         geometryController?.prepareForTermination()
         isCleanMode = false
@@ -320,7 +346,7 @@ final class ClearBarStore {
             case .invalid:
                 throw ClearBarError.arrangementInvalid
             case .unknown:
-                try? await Task.sleep(for: .milliseconds(100))
+                try await Task.sleep(for: .milliseconds(100))
             }
         }
         throw ClearBarError.arrangementNotReady
@@ -349,11 +375,8 @@ final class ClearBarStore {
                     continue
                 }
 
-                self.geometryController?.setIconsHidden(true)
-                self.isQuickPeekActive = false
-                self.quickPeekDeadline = nil
                 self.rehideTask = nil
-                self.isCleanMode = true
+                self.enterCleanMode(allowPrompt: false)
                 return
             }
         }

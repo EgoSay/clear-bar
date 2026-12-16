@@ -1,4 +1,4 @@
-// [INPUT]: 依赖 SwiftUI 与 MenuBarArrangementStatus
+// [INPUT]: 依赖 SwiftUI、MenuBarArrangementStatus
 // [OUTPUT]: 提供 MenuBarGuideCard、ArrangementWarningView、PrivacyStrip、HairlineDivider、ShortcutKeycap
 // [POS]: Views 层的共享说明与基础视觉组件，不包含产品状态机
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,57 +7,16 @@ import SwiftUI
 
 struct MenuBarGuideCard: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label("One-time setup", systemImage: "rectangle.lefthalf.inset.filled")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-
-            GuideStepRow(
-                number: "1",
-                text: "Keep ClearBar visible, then Command-drag the thin separator in the menu bar."
-            )
-            GuideStepRow(
-                number: "2",
-                text: "Put icons you want to hide on the separator's left. Keep ClearBar and must-see icons on its right."
-            )
-            GuideStepRow(
-                number: "3",
-                text: "New app icons usually appear on the left, so they join the hidden zone automatically."
-            )
-            GuideStepRow(
-                number: "4",
-                text: "Left-click ClearBar to hide or restore. Right-click it to open this panel."
-            )
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Hold ⌘ and drag icons to the left of the divider to hide them.", systemImage: "arrow.left.to.line")
+            Label("Keep ClearBar and the icons you need on the right.", systemImage: "arrow.right.to.line")
+            Label("Click to hide or show. Right-click for settings.", systemImage: "cursorarrow.click")
         }
-        .padding(12)
-        .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.primary.opacity(0.04))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.primary.opacity(0.065), lineWidth: 1)
-        )
-    }
-}
-
-private struct GuideStepRow: View {
-    let number: String
-    let text: LocalizedStringKey
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Text(number)
-                .font(.system(size: 9, weight: .bold, design: .rounded))
-                .foregroundStyle(.secondary)
-                .frame(width: 16, height: 16)
-                .background(Circle().fill(Color.primary.opacity(0.07)))
-
-            Text(text)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
+        .font(.system(size: 11))
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 8)
     }
 }
 

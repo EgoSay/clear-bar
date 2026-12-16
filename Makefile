@@ -19,7 +19,7 @@ endif
 # 可选的本地签名覆盖（已加入 .gitignore，不会提交到 Git）
 -include Makefile.local
 
-.PHONY: build release notarize open run quit clean
+.PHONY: build test release notarize open run quit clean
 
 build:
 	@xcodebuild \
@@ -35,6 +35,12 @@ build:
 	@rm -rf "$(APP_PATH)"
 	@ditto "$(BUILT_APP)" "$(APP_PATH)"
 	@echo "Built: $(APP_PATH)"
+
+test:
+	@mkdir -p "$(BUILD_DIR)"
+	@xcrun swiftc -parse-as-library ClearBar/Core/AdaptiveSeparatorLayout.swift \
+		Tests/AdaptiveSeparatorLayoutTests.swift -o "$(BUILD_DIR)/AdaptiveSeparatorLayoutTests"
+	@"$(BUILD_DIR)/AdaptiveSeparatorLayoutTests"
 
 release:
 	@rm -rf "$(DERIVED_DATA)/Build/Products/Release/ClearBar.app" "$(BUILD_DIR)/ClearBar.app" "$(BUILD_DIR)/ClearBar.zip"

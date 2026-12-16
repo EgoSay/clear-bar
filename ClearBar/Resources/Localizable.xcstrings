@@ -11,6 +11,16 @@
         }
       }
     },
+    "Adjusting layout": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在调整布局"
+          }
+        }
+      }
+    },
     "Appearance": {
       "localizations": {
         "zh-Hans": {
@@ -67,6 +77,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "返回"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -161,12 +181,52 @@
         }
       }
     },
+    "Click Hide and select the menu bar order file com.apple.MenuBar.plist.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击“隐藏”，选择菜单栏排序文件 com.apple.MenuBar.plist。"
+          }
+        }
+      }
+    },
+    "Click again to cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再次点击可取消"
+          }
+        }
+      }
+    },
+    "Click to hide or show. Right-click for settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单击收起或展开，右键打开设置。"
+          }
+        }
+      }
+    },
     "Click to record a new shortcut": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "点击录制新快捷键"
+          }
+        }
+      }
+    },
+    "Command-drag an app icon to the left of the divider. Keep all icons from the same app together.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌘ 将应用图标拖到分隔符左侧。同一个应用的图标请放在同一侧。"
           }
         }
       }
@@ -217,6 +277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "深色"
+          }
+        }
+      }
+    },
+    "Forget Icon Order File Access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记菜单栏排序文件授权"
           }
         }
       }
@@ -331,6 +401,16 @@
         }
       }
     },
+    "Hold ⌘ and drag icons to the left of the divider to hide them.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌘，把想隐藏的图标拖到分隔符左侧。"
+          }
+        }
+      }
+    },
     "Icons left of the separator are hidden": {
       "localizations": {
         "zh-Hans": {
@@ -341,12 +421,12 @@
         }
       }
     },
-    "Keep ClearBar visible, then Command-drag the thin separator in the menu bar.": {
+    "Keep ClearBar and the icons you need on the right.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "先保持 ClearBar 可见，然后按住 Command 拖动菜单栏里的细分隔符。"
+            "value": "把 ClearBar 和常用图标留在右侧。"
           }
         }
       }
@@ -367,16 +447,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录时启动"
-          }
-        }
-      }
-    },
-    "Left-click ClearBar to hide or restore. Right-click it to open this panel.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左键点击 ClearBar 隐藏或恢复。右键点击打开此面板。"
           }
         }
       }
@@ -421,12 +491,12 @@
         }
       }
     },
-    "New app icons usually appear on the left, so they join the hidden zone automatically.": {
+    "Move ClearBar to /Applications and reopen it there so the restore button stays visible.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "新应用图标通常会出现在左侧，因此会自动进入隐藏区。"
+            "value": "请把 ClearBar 移到“应用程序”文件夹后重新打开，避免收起时无法点击还原。"
           }
         }
       }
@@ -437,16 +507,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "无需完全磁盘访问 · 无需辅助功能 · 无需屏幕录制"
-          }
-        }
-      }
-    },
-    "One-time setup": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一次性设置"
           }
         }
       }
@@ -511,16 +571,6 @@
         }
       }
     },
-    "Put icons you want to hide on the separator's left. Keep ClearBar and must-see icons on its right.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把想隐藏的图标放在分隔符左侧；ClearBar 和必须常看的图标保持在右侧。"
-          }
-        }
-      }
-    },
     "Quick Peek": {
       "localizations": {
         "zh-Hans": {
@@ -551,12 +601,32 @@
         }
       }
     },
+    "Read Icon Order": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取图标顺序"
+          }
+        }
+      }
+    },
     "Reset to Control+Option+H": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "重置为 Control+Option+H"
+          }
+        }
+      }
+    },
+    "Select com.apple.MenuBar.plist so ClearBar can read the icon order. Only this file is used, read-only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择 com.apple.MenuBar.plist，ClearBar 仅读取这个文件中的图标顺序，不会修改它。"
           }
         }
       }
@@ -681,12 +751,32 @@
         }
       }
     },
+    "Waiting for macOS to save the icon order. Click to cancel.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待 macOS 保存图标顺序。再次点击可取消。"
+          }
+        }
+      }
+    },
     "You're up to date": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "已是最新版本"
+          }
+        }
+      }
+    },
+    "macOS could not hide the icons. ClearBar left the menu bar expanded.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 暂时无法隐藏图标，菜单栏已保持展开。"
           }
         }
       }
@@ -707,6 +797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS 尚未完成菜单栏图标布局，请稍后再试。"
+          }
+        }
+      }
+    },
+    "macOS has not saved the divider position. Command-drag the divider to the left of ClearBar, then try again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 还没保存分隔符位置。按住 ⌘ 把分隔符拖到 ClearBar 左侧，稍后重试。"
           }
         }
       }

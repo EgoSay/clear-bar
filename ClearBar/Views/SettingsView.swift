@@ -36,6 +36,13 @@ struct SettingsView: View {
                         appearanceRow
                         HairlineDivider().padding(.leading, 40)
                         languageRow
+                        if store.hasOrderAccess {
+                            HairlineDivider().padding(.leading, 40)
+                            Button("Forget Icon Order File Access") { store.forgetOrderAccess() }
+                                .buttonStyle(.link)
+                                .font(.system(size: 12))
+                                .settingsRowPadding()
+                        }
                     }
                 }
 

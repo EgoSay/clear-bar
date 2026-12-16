@@ -12,6 +12,9 @@
 		000000000000000000000069 /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* GlobalHotKey.swift */; };
 		000000000000000000000081 /* KeyboardShortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000080 /* KeyboardShortcut.swift */; };
 		00000000000000000000006B /* MenuBarGeometryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* MenuBarGeometryController.swift */; };
+		000000000000000000000083 /* AdaptiveSeparatorLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000082 /* AdaptiveSeparatorLayout.swift */; };
+		000000000000000000000089 /* MenuBarVisibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000088 /* MenuBarVisibility.m */; };
+		000000000000000000000085 /* MenuBarOrderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000084 /* MenuBarOrderAccess.swift */; };
 		00000000000000000000006D /* PreferenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* PreferenceModels.swift */; };
 		00000000000000000000006F /* ProjectInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* ProjectInfo.swift */; };
 		000000000000000000000071 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* UpdateChecker.swift */; };
@@ -29,6 +32,10 @@
 		000000000000000000000068 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
 		000000000000000000000080 /* KeyboardShortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcut.swift; sourceTree = "<group>"; };
 		00000000000000000000006A /* MenuBarGeometryController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarGeometryController.swift; sourceTree = "<group>"; };
+		000000000000000000000082 /* AdaptiveSeparatorLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveSeparatorLayout.swift; sourceTree = "<group>"; };
+		000000000000000000000088 /* MenuBarVisibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MenuBarVisibility.m; sourceTree = "<group>"; };
+		000000000000000000000086 /* MenuBarVisibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MenuBarVisibility.h; sourceTree = "<group>"; };
+		000000000000000000000084 /* MenuBarOrderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOrderAccess.swift; sourceTree = "<group>"; };
 		00000000000000000000006C /* PreferenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceModels.swift; sourceTree = "<group>"; };
 		00000000000000000000006E /* ProjectInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectInfo.swift; sourceTree = "<group>"; };
 		000000000000000000000070 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
@@ -58,6 +65,10 @@
 				000000000000000000000068 /* GlobalHotKey.swift */,
 				000000000000000000000080 /* KeyboardShortcut.swift */,
 				00000000000000000000006A /* MenuBarGeometryController.swift */,
+				000000000000000000000082 /* AdaptiveSeparatorLayout.swift */,
+				000000000000000000000088 /* MenuBarVisibility.m */,
+				000000000000000000000086 /* MenuBarVisibility.h */,
+				000000000000000000000084 /* MenuBarOrderAccess.swift */,
 				00000000000000000000006C /* PreferenceModels.swift */,
 				00000000000000000000006E /* ProjectInfo.swift */,
 				000000000000000000000070 /* UpdateChecker.swift */,
@@ -207,6 +218,9 @@
 				000000000000000000000069 /* GlobalHotKey.swift in Sources */,
 				000000000000000000000081 /* KeyboardShortcut.swift in Sources */,
 				00000000000000000000006B /* MenuBarGeometryController.swift in Sources */,
+				000000000000000000000083 /* AdaptiveSeparatorLayout.swift in Sources */,
+				000000000000000000000089 /* MenuBarVisibility.m in Sources */,
+				000000000000000000000085 /* MenuBarOrderAccess.swift in Sources */,
 				00000000000000000000006D /* PreferenceModels.swift in Sources */,
 				00000000000000000000006F /* ProjectInfo.swift in Sources */,
 				000000000000000000000071 /* UpdateChecker.swift in Sources */,
@@ -225,6 +239,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -242,6 +257,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -260,7 +276,7 @@
 				CODE_SIGN_ENTITLEMENTS = ClearBar/ClearBar.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -269,7 +285,7 @@
 				LD_RUNPATH_SEARCH_PATHS = ("@executable_path/../Frameworks",);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.limingming66.ClearBar.dev;
 				PRODUCT_DISPLAY_NAME = "ClearBar Dev";
 				PRODUCT_NAME = ClearBarDev;
@@ -278,6 +294,7 @@
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = ClearBar/Core/MenuBarVisibility.h;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -291,7 +308,7 @@
 				CODE_SIGN_ENTITLEMENTS = ClearBar/ClearBar.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -301,7 +318,7 @@
 				LD_RUNPATH_SEARCH_PATHS = ("@executable_path/../Frameworks",);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.limingming66.ClearBar;
 				PRODUCT_DISPLAY_NAME = ClearBar;
 				PRODUCT_NAME = ClearBar;
@@ -310,6 +327,7 @@
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				SWIFT_OBJC_BRIDGING_HEADER = ClearBar/Core/MenuBarVisibility.h;
 				DEPLOYMENT_POSTPROCESSING = YES;
 				STRIP_INSTALLED_PRODUCT = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;

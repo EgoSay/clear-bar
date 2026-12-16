@@ -1,92 +1,60 @@
 <div align="center">
   <img src="assets/logo.svg" alt="ClearBar Logo" width="112" height="112" />
   <h1>ClearBar</h1>
-  <p><strong>A lightweight geometry-based menu bar hider for macOS 15.</strong></p>
-  <p>macOS 15+ · Zero Screen Recording · Zero Accessibility · Zero Full Disk Access · MIT</p>
+  <p><strong>Click once to collapse the icons left of a divider. Click again to restore them.</strong></p>
+  <p>macOS 15+ · No Screen Recording, Accessibility, Input Monitoring or Full Disk Access · MIT</p>
 </div>
 
-## What this version is
+## Setup
 
-This is the macOS 15 compatibility edition of ClearBar. The [original implementation](https://github.com/limingming66/clear-bar) was written for macOS 26/27's native menu bar allow-list (`group.com.apple.controlcenter` and `MenuBarAgent`). macOS 15 does not contain that backend, so this edition replaces it with a different, older-compatible mechanism:
+1. Put `ClearBar.app` in **/Applications** and launch it. For macOS 27, use the system Applications folder so macOS can keep the restore button visible.
+2. Hold **⌘** and drag menu bar icons to either side of the thin vertical divider. Keep ClearBar and the icons you need on its right. Keep all icons from one application together.
+3. Click the ClearBar icon or the divider to collapse. Click the chevron to restore. The default shortcut is **⌃⌥H**.
+4. On macOS 27, if a file picker opens, select **com.apple.MenuBar.plist** in the folder it shows. Only the saved icon order is read. Cancel to keep the bar expanded. macOS can take several seconds to save a new position. Click again to cancel a pending hide.
 
-1. ClearBar creates a thin separator status item.
-2. You Command-drag that separator once. Icons to its left form the hidden zone; icons to its right remain visible.
-3. When Clean Mode is enabled, the separator expands to roughly twice the width of the widest attached display, physically pushing everything to its left off-screen.
-4. When Clean Mode is disabled, the separator shrinks again and macOS reflows the hidden icons into view.
+If the picker opens elsewhere, press **⇧⌘G** in the picker and enter:
 
-This is a geometric hiding technique. It does not inspect, terminate, inject into, or modify other applications.
-
-## Features
-
-- **Click or shortcut control** — Left-click the menu bar icon or use the editable `⌃⌥H` default shortcut to hide and restore the hidden zone.
-- **Quick Peek** — Temporarily reveal the hidden zone and automatically hide it again after 15s, 30s, 60s, or when you choose to hide it manually.
-- **Multi-display safe** — The hidden separator length is computed from the widest attached screen and recomputed after display changes.
-- **Spotlight Actions** — Toggle Clean Mode or trigger Quick Peek through App Intents / Spotlight when the installed build is visible to the system.
-- **Native polish** — Auto / Light / Dark appearance and English / 简体中文 interface switching.
-- **Launch at Login** — Optional, managed through `SMAppService` and visible in System Settings.
-- **Update Check** — Manually checks GitHub Releases only when requested; it never downloads or installs anything by itself.
-
-## Important limitation
-
-macOS 15 has no public or private system-wide per-app switch for third-party menu bar icons. Consequently, this edition **cannot toggle one arbitrary app's icon independently**. Hidden-zone membership is positional:
-
-- left of the ClearBar separator = hidden by Clean Mode
-- right of the separator = always visible
-
-Keep ClearBar itself and must-see icons on the right side. Newly launched apps often appear on the left and therefore join the hidden zone automatically.
-
-## Install & Build
-
-**Requirements:** macOS 15.0+ and Xcode 16+.
-
-```bash
-make run      # Build build/ClearBarDev.app and launch it
-make build    # Build the Debug bundle
-make release  # Clean Release build + build/ClearBar.zip
-make clean    # Remove build artifacts
+```text
+~/Library/Group Containers/com.apple.MenuBar/Library/Preferences/com.apple.MenuBar.plist
 ```
 
-The app is sandboxed. Local builds are signed ad hoc, so macOS may require the usual right-click → Open step when launching a copied Release build for the first time.
+Right-click or Option-click ClearBar for Quick Peek, settings and Quit. Quick Peek temporarily shows hidden icons for 15, 30 or 60 seconds, or until you hide them again. Settings include launch at login, shortcut recording, appearance, English and 简体中文. App Intents can toggle or peek after setup.
 
-## One-time setup
+## What happens to the icons
 
-1. Launch ClearBar and leave Clean Mode off.
-2. Find the thin vertical separator next to the ClearBar menu bar icon.
-3. Hold `⌘` and drag that separator.
-4. Put icons you want hidden on the separator's left. Keep ClearBar and icons you always need on its right.
-5. Left-click the ClearBar menu bar icon, press your shortcut (`⌃⌥H` by default), or click **Hide** in the panel.
+- **macOS 15–26** uses the classic expanding separator. Its length follows the widest attached screen. No icon-order file is needed.
+- **macOS 27, single notched screen** can use the system overflow menu without file access when the whole area beside the notch is too narrow for the divider. The divider itself must overflow, otherwise a wide blank item would remain on screen.
+- **macOS 27, multiple displays or uncertain space** keeps the divider at 8 points plus system padding. ClearBar reads the positions that macOS saved in `TrailingItemPreferredPositions` and temporarily asks macOS to keep the other applications visible. ClearBar creates no extra spacer. It never edits that file or changes any application's “Allow in the Menu Bar” setting.
 
-If the separator is ever arranged incorrectly, reopening ClearBar restores the hidden icons immediately and the app explains how to correct the arrangement.
+The last path uses an **undocumented** macOS interface, `MenuBarClientCore`. It is loaded at runtime and is unsuitable for an App Store build. Apple may change it or the saved position format. If a request fails, ClearBar releases its restriction and keeps the menu bar expanded. Reopening ClearBar, Quick Peek and quitting also release the restriction.
 
-Right-click the ClearBar menu bar icon whenever you need Quick Peek, settings, or update controls.
+### macOS 27 limits
 
-To customize the shortcut, open **Settings → Shortcuts & Peek**, click the shortcut keycap, press the new combination, or use the reset button to restore `⌃⌥H`. Escape cancels recording. If macOS or another app already reserves a combination, ClearBar keeps the previous working shortcut and explains the failure.
+- Hiding applies to an application as a whole. If one of its saved icons is on the right, ClearBar keeps that application visible. System modules are excluded from the hide list.
+- The system can still suppress some extras (for example Focus, Now Playing and Live Activities) and helpers launched from outside `/Applications`, even when allowed. Clock clicks may be unavailable while the restriction is active. Expand ClearBar to restore normal behavior. See the [compatibility notes from Hidden Bar](https://github.com/consolelabs/hidden/blob/develop/docs/macos27-known-limits.md).
+- The saved order can lag behind a drag or a newly launched application. ClearBar waits up to 20 seconds for missing positions and rechecks recent changes after hiding. If an icon is on the wrong side, expand, ⌘-drag it, let macOS save the order and click again. Avoid running more than one menu bar hider at once.
 
-## Privacy & permissions
+## Privacy
 
-- **Full Disk Access:** not required
-- **Accessibility:** not required
-- **Screen Recording:** not required
-- **Input Monitoring:** not required
-- **Background daemon/helper:** none
-- **Sandbox:** enabled
-- **Network:** only outbound HTTPS when you manually click **Check for Updates**
+- App Sandbox is enabled. No helper daemon, synthetic input, screenshots, or privileged system access.
+- The file picker grants read-only access to the file you select. ClearBar accepts only the menu bar order file at the exact path above. A local [read-only bookmark](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox) remembers access. Use **Settings → Forget Icon Order File Access** to remove it. If macOS invalidates the bookmark, select the file again.
+- On the per-application path, running bundle identifiers and menu bar order are processed locally. The only network feature is a manual GitHub release check. It does not install updates.
 
-The global shortcut uses Carbon's `RegisterEventHotKey`, which does not require Accessibility or Input Monitoring permission.
+## Build
 
-## Failure behavior
+Use Xcode 16+ with a macOS 15 or newer SDK.
 
-The hiding state is fail-open. If ClearBar quits or crashes, its separator disappears from the menu bar and macOS automatically brings the hidden icons back. ClearBar also shrinks the separator during normal termination before exiting.
+```bash
+make test     # Standalone layout and saved-order regressions
+make build    # build/ClearBarDev.app
+make run      # Launch the debug bundle from build/
+make release  # build/ClearBar.app and build/ClearBar.zip
+```
 
-## Credits & references
+For a macOS 27 test that needs the per-application path, copy the built app to `/Applications` before launching. Running that path from a build folder is intentionally blocked to keep the restore control available. Local builds are ad hoc signed unless you supply signing settings.
 
-- **[limingming66/clear-bar](https://github.com/limingming66/clear-bar)** — Marco Lee's original ClearBar, built on macOS 26/27's native menu bar backend. This repository is the macOS 15 adaptation of that project.
-- **[Hidden Bar](https://github.com/consolelabs/hidden)** — the classic open-source implementation of the expanding-separator hiding technique that this edition's geometric mechanism relies on.
+## Credits
 
-## Author
+[Marco Lee's ClearBar](https://github.com/limingming66/clear-bar) was adapted by [@EgoSay](https://github.com/EgoSay). [Hidden Bar](https://github.com/consolelabs/hidden), [Blinds](https://github.com/massimodascola/blinds) and [JustHide](https://github.com/benjustjammin/justhide) document the menu bar behaviors and compatibility limits behind these approaches.
 
-Original project by Marco Lee ([@limingming66](https://github.com/limingming66)), adapted for macOS 15 by [@EgoSay](https://github.com/EgoSay)
-
-## License
-
-[MIT](LICENSE)
+[MIT license](LICENSE)
