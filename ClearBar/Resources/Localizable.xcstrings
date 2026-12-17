@@ -231,16 +231,6 @@
         }
       }
     },
-    "Command-drag this separator to choose which icons ClearBar hides": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按住 Command 拖动此分隔符，选择 ClearBar 要隐藏哪些图标"
-          }
-        }
-      }
-    },
     "Could not reach GitHub (%@).": {
       "localizations": {
         "zh-Hans": {
@@ -447,16 +437,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录时启动"
-          }
-        }
-      }
-    },
-    "Left-click to hide or show. Right-click for ClearBar settings.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "左键点击隐藏或显示。右键点击打开 ClearBar 设置。"
           }
         }
       }
@@ -747,16 +727,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看新版本"
-          }
-        }
-      }
-    },
-    "Waiting for macOS to save the icon order. Click to cancel.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在等待 macOS 保存图标顺序。再次点击可取消。"
           }
         }
       }

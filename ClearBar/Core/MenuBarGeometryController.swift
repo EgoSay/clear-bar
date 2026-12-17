@@ -113,7 +113,6 @@ final class MenuBarGeometryController: NSObject {
         separatorItem.length = Layout.dividerWidth
         separatorItem.button?.action = #selector(controlItemClicked)
         separatorItem.button?.image = Self.makeSeparatorImage()
-        separatorItem.button?.toolTip = L10n.string("Command-drag this separator to choose which icons ClearBar hides")
         updateControlImage(collapsed: false)
     }
 
@@ -126,7 +125,6 @@ final class MenuBarGeometryController: NSObject {
         case .overflow(let length), .legacy(let length):
             separatorItem.button?.action = nil
             separatorItem.button?.image = nil
-            separatorItem.button?.toolTip = nil
             separatorItem.length = length
             guard separatorItem.length == length else { throw ClearBarError.geometryDidNotChange }
         }
@@ -173,7 +171,6 @@ final class MenuBarGeometryController: NSObject {
                 controlItem.button?.image = NSImage(
                     systemSymbolName: "hourglass", accessibilityDescription: L10n.string("Adjusting layout")
                 )
-                controlItem.button?.toolTip = L10n.string("Waiting for macOS to save the icon order. Click to cancel.")
             }
             try await Task.sleep(for: .seconds(1))
         }
@@ -208,7 +205,6 @@ final class MenuBarGeometryController: NSObject {
         image?.isTemplate = true
         image?.size = NSSize(width: 16, height: 16)
         controlItem.button?.image = image
-        controlItem.button?.toolTip = L10n.string("Left-click to hide or show. Right-click for ClearBar settings.")
     }
 
     func showPopover() {
