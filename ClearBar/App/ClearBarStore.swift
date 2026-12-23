@@ -1,5 +1,5 @@
 // [INPUT]: 依赖 MenuBarGeometryController 的菜单栏隐藏与恢复能力、ServiceManagement 的登录项状态、AppKit 的屏幕与外观服务
-// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载可取消的布局调整、Clean Mode、Quick Peek 与用户偏好
+// [OUTPUT]: 提供 ClearBarStore 与 ClearBarError，承载可取消的悬停等待与布局调整、Clean Mode、Quick Peek 与用户偏好
 // [POS]: App 层统一点击、热键、定时恢复、显示器变化与 App Intents 的隐藏请求
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
@@ -18,6 +18,7 @@ enum ClearBarError: LocalizedError, Sendable {
     case orderNotReady
     case noIconsOnLeft
     case nativeUnavailable
+    case hoverActive(String?)
 
     var errorDescription: String? {
         switch self {
@@ -39,6 +40,11 @@ enum ClearBarError: LocalizedError, Sendable {
             return L10n.string("Command-drag an app icon to the left of the divider. Keep all icons from the same app together.")
         case .nativeUnavailable:
             return L10n.string("macOS could not hide the icons. ClearBar left the menu bar expanded.")
+        case .hoverActive(let application):
+            if let application {
+                return L10n.string("A tooltip from \(application) may still be visible. Hover over its menu bar icon briefly, then move away.")
+            }
+            return L10n.string("Move off the menu bar and try again. If a tooltip is stuck, hover over its icon briefly, then move away.")
         }
     }
 }
@@ -121,11 +127,11 @@ final class ClearBarStore {
 
     // MARK: - Clean Mode
 
-    func toggleCleanMode() {
+    func toggleCleanMode(click: CGPoint? = nil) {
         if shouldReveal {
             exitCleanMode()
         } else {
-            enterCleanMode()
+            enterCleanMode(click: click)
         }
     }
 
@@ -137,12 +143,12 @@ final class ClearBarStore {
         }
     }
 
-    func enterCleanMode(allowPrompt: Bool = true) {
+    func enterCleanMode(allowPrompt: Bool = true, click: CGPoint? = nil) {
         guard !isAdjustingLayout, !isCleanMode || isQuickPeekActive else { return }
-        _ = startHiding(allowPrompt: allowPrompt)
+        _ = startHiding(allowPrompt: allowPrompt, click: click)
     }
 
-    private func startHiding(allowPrompt: Bool) -> Task<Void, Error> {
+    private func startHiding(allowPrompt: Bool, click: CGPoint? = nil) -> Task<Void, Error> {
         errorMessage = nil
         cancelQuickPeek()
         isCleanMode = false
@@ -157,7 +163,7 @@ final class ClearBarStore {
                 try Task.checkCancellation()
                 guard let controller = geometryController else { throw ClearBarError.controllerUnavailable }
                 try await waitForValidArrangement()
-                try await controller.hideIcons(allowPrompt: allowPrompt)
+                try await controller.hideIcons(allowPrompt: allowPrompt, click: click)
                 try Task.checkCancellation()
                 isCleanMode = true
                 refreshArrangementStatus()
@@ -166,6 +172,7 @@ final class ClearBarStore {
                 geometryController?.revealIcons()
                 if error is CancellationError { throw error }
                 errorMessage = error.localizedDescription
+                if case ClearBarError.hoverActive = error { throw error }
                 if allowPrompt { geometryController?.showPopover() }
                 throw error
             }
@@ -370,7 +377,8 @@ final class ClearBarStore {
                 try? await Task.sleep(for: .milliseconds(waitMilliseconds))
                 guard !Task.isCancelled else { return }
 
-                if Self.isPointerInMenuBar() {
+                let pointer = NSEvent.mouseLocation
+                if MenuBarHoverGuard.menuBars.contains(where: { $0.contains(pointer) }) {
                     self.quickPeekDeadline = Date().addingTimeInterval(2)
                     continue
                 }
@@ -387,21 +395,6 @@ final class ClearBarStore {
         rehideTask = nil
         quickPeekDeadline = nil
         isQuickPeekActive = false
-    }
-
-    private static func isPointerInMenuBar() -> Bool {
-        let location = NSEvent.mouseLocation
-        return NSScreen.screens.contains { screen in
-            let systemHeight = screen.frame.maxY - screen.visibleFrame.maxY
-            let menuBarHeight = max(systemHeight, 24)
-            let rect = CGRect(
-                x: screen.frame.minX,
-                y: screen.frame.maxY - menuBarHeight,
-                width: screen.frame.width,
-                height: menuBarHeight
-            )
-            return rect.contains(location)
-        }
     }
 
     private func applyLanguagePreference() {

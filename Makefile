@@ -39,7 +39,7 @@ build:
 test:
 	@mkdir -p "$(BUILD_DIR)"
 	@xcrun swiftc -parse-as-library ClearBar/Core/AdaptiveSeparatorLayout.swift \
-		Tests/AdaptiveSeparatorLayoutTests.swift -o "$(BUILD_DIR)/AdaptiveSeparatorLayoutTests"
+		ClearBar/Core/MenuBarHoverGuard.swift Tests/AdaptiveSeparatorLayoutTests.swift -o "$(BUILD_DIR)/AdaptiveSeparatorLayoutTests"
 	@"$(BUILD_DIR)/AdaptiveSeparatorLayoutTests"
 
 release:

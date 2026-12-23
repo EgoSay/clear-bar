@@ -1,4 +1,4 @@
-// [INPUT]: AppKit 状态项、显示器、排序文件与可释放的菜单栏显示规则。
+// [INPUT]: AppKit 状态项、显示器、排序文件、悬停检查与可释放的菜单栏显示规则。
 // [OUTPUT]: 单击隐藏或恢复、右键弹窗、屏幕切换与退出时的恢复。
 // [POS]: 只创建控制图标和一个可拖动的分隔符，按系统能力选择隐藏方式。
 
@@ -24,7 +24,7 @@ final class MenuBarGeometryController: NSObject {
     private var displays = DisplayGeometry.current
     private let orderAccess = MenuBarOrderAccess()
     private var restriction: CBMenuBarVisibility?
-    private var orderCheck: Task<Void, Never>?
+    private var postHideCheck: Task<Void, Never>?
     private var activeLayout: Layout?
 
     private struct DisplayGeometry: Equatable {
@@ -104,8 +104,8 @@ final class MenuBarGeometryController: NSObject {
     }
 
     func revealIcons() {
-        orderCheck?.cancel()
-        orderCheck = nil
+        postHideCheck?.cancel()
+        postHideCheck = nil
         orderAccess.cancel()
         restriction?.invalidate()
         restriction = nil
@@ -116,13 +116,18 @@ final class MenuBarGeometryController: NSObject {
         updateControlImage(collapsed: false)
     }
 
-    func hideIcons(allowPrompt: Bool) async throws {
+    func hideIcons(allowPrompt: Bool, click: CGPoint?) async throws {
         try Task.checkCancellation()
         let layout = proposedLayout
         switch layout {
         case .native:
-            try await hideByApplication(allowPrompt: allowPrompt)
+            try await hideByApplication(allowPrompt: allowPrompt, click: click)
         case .overflow(let length), .legacy(let length):
+            if case .overflow = layout {
+                var hover = MenuBarHoverGuard()
+                try await waitForHoverEnd(&hover, hiding: nil, click: click)
+                guard proposedLayout == layout else { throw ClearBarError.arrangementNotReady }
+            }
             separatorItem.button?.action = nil
             separatorItem.button?.image = nil
             separatorItem.length = length
@@ -133,14 +138,52 @@ final class MenuBarGeometryController: NSObject {
         updateControlImage(collapsed: true)
     }
 
-    private func hideByApplication(allowPrompt: Bool) async throws {
+    @discardableResult
+    private func waitForHoverEnd(
+        _ hover: inout MenuBarHoverGuard, hiding: Set<pid_t>?, click: CGPoint?
+    ) async throws -> Bool {
+        var waited = false
+        while true {
+            try Task.checkCancellation()
+            let risk = MenuBarHoverGuard.currentRisk(hiding: hiding, frames: frames, click: click)
+            switch hover.decision(at: ProcessInfo.processInfo.systemUptime, busy: risk != nil) {
+            case .ready: return waited
+            case .leaveExpanded: throw ClearBarError.hoverActive(risk?.applicationName)
+            case .wait:
+                if !waited { showHourglass() }
+                waited = true
+                try await Task.sleep(for: .milliseconds(125))
+            }
+        }
+    }
+
+    private func hideByApplication(allowPrompt: Bool, click: CGPoint?) async throws {
         guard CBMenuBarVisibility.isSupported() else { throw ClearBarError.nativeUnavailable }
         // macOS may conceal even an allowed item's owner outside /Applications.
         // Never start a restriction that can take away the restore control.
         guard Bundle.main.bundleURL.resolvingSymlinksInPath().path.hasPrefix("/Applications/"),
               let owner = Bundle.main.bundleIdentifier else { throw ClearBarError.installRequired }
 
-        let (selection, keep) = try await readSelection(owner: owner, allowPrompt: allowPrompt)
+        var hover = MenuBarHoverGuard()
+        var selection = try await readSelection(owner: owner, allowPrompt: allowPrompt)
+        var keep: Set<String>
+        var hiding: Set<pid_t>
+        while true {
+            let apps = NSWorkspace.shared.runningApplications
+            hiding = Set(apps.compactMap { app -> pid_t? in
+                guard let id = app.bundleIdentifier, selection.hidden.contains(id) else { return nil }
+                return app.processIdentifier
+            })
+            guard !hiding.isEmpty else { throw ClearBarError.noIconsOnLeft }
+            if try await waitForHoverEnd(&hover, hiding: hiding, click: click) {
+                // Icons can be dragged and processes can restart while waiting.
+                selection = try await readSelection(owner: owner, allowPrompt: false)
+                continue
+            }
+            let running = Set(apps.compactMap(\.bundleIdentifier))
+            keep = running.subtracting(selection.hidden).union(selection.visible)
+            break
+        }
         try Task.checkCancellation()
         let token = CBMenuBarVisibility()
         restriction = token
@@ -149,41 +192,47 @@ final class MenuBarGeometryController: NSObject {
         }
         try Task.checkCancellation()
         guard success, restriction === token else { throw ClearBarError.nativeUnavailable }
-        checkForDelayedDrag(owner: owner, selection: selection)
+        checkAfterHiding(owner: owner, selection: selection, hiding: hiding)
     }
 
-    private func readSelection(
-        owner: String, allowPrompt: Bool
-    ) async throws -> (Layout.Order.Selection, Set<String>) {
+    private func showHourglass() {
+        controlItem.button?.image = NSImage(
+            systemSymbolName: "hourglass", accessibilityDescription: L10n.string("Adjusting layout")
+        )
+    }
+
+    private func readSelection(owner: String, allowPrompt: Bool) async throws -> Layout.Order.Selection {
         // A newly created divider can appear on screen seconds before its
         // autosave name reaches disk. A second click cancels the wait.
         for attempt in 0...20 {
             let order = try await orderAccess.read(allowPrompt: allowPrompt && attempt == 0)
             try Task.checkCancellation()
-            if let selection = order.selection(for: owner) {
-                let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
-                guard !running.isDisjoint(with: selection.hidden) else { throw ClearBarError.noIconsOnLeft }
-                // Keep right-side apps even if they restart while collapsed.
-                return (selection, running.subtracting(selection.hidden).union(selection.visible))
-            }
+            if let selection = order.selection(for: owner) { return selection }
             guard attempt < 20 else { break }
-            if attempt == 0 {
-                controlItem.button?.image = NSImage(
-                    systemSymbolName: "hourglass", accessibilityDescription: L10n.string("Adjusting layout")
-                )
-            }
+            if attempt == 0 { showHourglass() }
             try await Task.sleep(for: .seconds(1))
         }
         throw ClearBarError.orderNotReady
     }
 
-    // A Command-drag just before clicking can reach the order file after the
-    // first read. Reconcile only recent moves and stop on reveal or quit.
-    private func checkForDelayedDrag(owner: String, selection: Layout.Order.Selection) {
-        orderCheck = Task { @MainActor [weak self] in
-            for seconds in [1, 2, 3, 4, 5, 6] {
+    // A tip may already be scheduled when the restriction takes effect. If
+    // the same window persists, restore access to its icon for a real exit.
+    private func checkAfterHiding(owner: String, selection: Layout.Order.Selection, hiding: Set<pid_t>) {
+        postHideCheck = Task { @MainActor [weak self] in
+            var previous: MenuBarHoverGuard.Risk?
+            for seconds in [1, 1, 1, 3, 4, 5, 6] {
                 try? await Task.sleep(for: .seconds(seconds))
                 guard !Task.isCancelled, let self, self.activeLayout == .native else { return }
+                if seconds == 1 {
+                    let risk = MenuBarHoverGuard.currentRisk(hiding: hiding)
+                    if let risk, risk == previous {
+                        self.store?.exitCleanMode()
+                        self.store?.errorMessage = ClearBarError.hoverActive(risk.applicationName).localizedDescription
+                        return
+                    }
+                    previous = risk
+                }
+                // A Command-drag just before clicking can reach the order file late.
                 let order = try? await self.orderAccess.read(allowPrompt: false)
                 guard !Task.isCancelled else { return }
                 guard let updated = order?.selection(for: owner) else {
@@ -270,10 +319,10 @@ final class MenuBarGeometryController: NSObject {
 
     @objc private func controlItemClicked() {
         let openPanel = NSApp.currentEvent?.type == .rightMouseUp || NSEvent.modifierFlags.contains(.option)
-        handleControlClick(isRightClick: openPanel)
+        handleControlClick(isRightClick: openPanel, click: NSEvent.mouseLocation)
     }
 
-    private func handleControlClick(isRightClick: Bool) {
+    private func handleControlClick(isRightClick: Bool, click: CGPoint? = nil) {
         guard let store else { return }
         store.refreshArrangementStatus()
 
@@ -286,7 +335,7 @@ final class MenuBarGeometryController: NSObject {
             return
         }
 
-        store.toggleCleanMode()
+        store.toggleCleanMode(click: click)
     }
 
     private static func makeSeparatorImage() -> NSImage {
@@ -308,7 +357,7 @@ final class MenuBarGeometryController: NSObject {
     }
 
     deinit {
-        orderCheck?.cancel()
+        postHideCheck?.cancel()
         if let screenParametersObserver {
             NotificationCenter.default.removeObserver(screenParametersObserver)
         }

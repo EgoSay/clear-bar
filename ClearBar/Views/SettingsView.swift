@@ -1,5 +1,5 @@
 // [INPUT]: 依赖 ClearBarStore 的偏好与更新状态、ProjectInfo 的公开链接、SwiftUI 组件
-// [OUTPUT]: 提供 SettingsView 设置页面与 ShortcutRecorderControl 快捷键录制控件
+// [OUTPUT]: 提供设置页面与快捷键录制控件，保留读屏说明，不注册悬停文案
 // [POS]: Views 层的设置交互，不负责持久化细节与系统注册逻辑
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
@@ -110,7 +110,7 @@ struct SettingsView: View {
             .buttonStyle(.plain)
             .onHover { isCloseHovered = $0 }
             .animation(.easeOut(duration: 0.15), value: isCloseHovered)
-            .help("Back")
+            .accessibilityLabel("Back")
         }
     }
 
@@ -331,7 +331,7 @@ struct SettingsView: View {
             hoveredRowID = hovering ? id : (hoveredRowID == id ? nil : hoveredRowID)
         }
         .animation(.easeOut(duration: 0.15), value: isHovered)
-        .help(Text(verbatim: url.absoluteString))
+        .accessibilityHint(Text(verbatim: url.absoluteString))
     }
 
     private func settingsSection<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
@@ -373,7 +373,7 @@ private struct ShortcutRecorderControl: View {
                 )
             }
             .buttonStyle(.plain)
-            .help(isRecording ? "Press a shortcut, or Escape to cancel" : "Click to record a new shortcut")
+            .accessibilityHint(isRecording ? "Press a shortcut, or Escape to cancel" : "Click to record a new shortcut")
             .onDisappear {
                 stopRecording()
             }
@@ -391,7 +391,7 @@ private struct ShortcutRecorderControl: View {
             .buttonStyle(.plain)
             .disabled(isRecording || store.keyboardShortcut == .default)
             .opacity(isRecording || store.keyboardShortcut == .default ? 0.35 : 1)
-            .help("Reset to Control+Option+H")
+            .accessibilityLabel("Reset to Control+Option+H")
         }
     }
 

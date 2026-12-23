@@ -1,5 +1,5 @@
 // [INPUT]: 依赖 ClearBarStore 的状态机和 MenuBarGuideViews
-// [OUTPUT]: 提供 PopoverRootView 主弹窗
+// [OUTPUT]: 提供带读屏标签的 PopoverRootView 主弹窗，不注册悬停文案
 // [POS]: Views 层的主交互页面，只表达状态并调用 Store，不直接操作 NSStatusItem
 // [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 
@@ -122,7 +122,7 @@ struct PopoverRootView: View {
             .buttonStyle(.plain)
             .onHover { isSettingsHovered = $0 }
             .animation(.easeOut(duration: 0.15), value: isSettingsHovered)
-            .help("Settings")
+            .accessibilityLabel("Settings")
         }
     }
 
@@ -223,7 +223,7 @@ struct PopoverRootView: View {
                 }
                 .menuStyle(.borderlessButton)
                 .fixedSize()
-                .help("Change how long revealed icons stay visible")
+                .accessibilityHint("Change how long revealed icons stay visible")
 
                 Button(store.isQuickPeekActive ? "Hide Now" : "Peek") {
                     if store.isQuickPeekActive {

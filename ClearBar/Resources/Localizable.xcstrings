@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "A tooltip from %@ may still be visible. Hover over its menu bar icon briefly, then move away.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的提示可能仍在屏幕上。请将鼠标移回它的菜单栏图标，稍停后再移开。"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "zh-Hans": {
@@ -467,6 +477,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "手动隐藏"
+          }
+        }
+      }
+    },
+    "Move off the menu bar and try again. If a tooltip is stuck, hover over its icon briefly, then move away.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请将鼠标移出菜单栏后重试。如果提示仍停在屏幕上，请移回对应图标，稍停后再移开。"
           }
         }
       }
